@@ -14,6 +14,7 @@
 
       --ink: #0f172a;
       --ink-muted: #475569;
+      --ink-note: #334155;
       --ink-subtle: #64748b;
       --border: #e2e8f0;
 
@@ -54,8 +55,9 @@
       --surface: #111827;
       --surface-muted: #1e293b;
 
-      --ink: #f1f5f9;
+      --ink: #cbd5e1;
       --ink-muted: #94a3b8;
+      --ink-note: #b8c4d4;
       --ink-subtle: #64748b;
       --border: #1e293b;
 
@@ -63,7 +65,7 @@
       --primary-hover: #818cf8;
       --primary-soft: rgba(99, 102, 241, 0.15);
       --primary-border: rgba(99, 102, 241, 0.35);
-      --primary-ink: #a5b4fc;
+      --primary-ink: #93a3f8;
 
       --teal: #10b981;
       --teal-soft: rgba(16, 185, 129, 0.14);
@@ -386,7 +388,17 @@
       color: var(--ink-muted);
       user-select: none;
     }
-    .chip-toggle input { display: none; }
+    .chip-toggle input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+    .chip-toggle:has(input:focus-visible) {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 2px;
+    }
     .chip-toggle.checked {
       background: var(--primary-soft);
       border-color: var(--primary-border);
@@ -588,7 +600,7 @@
       color: var(--ink-subtle);
     }
     .blore-inline {
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       color: var(--teal-ink);
       background: var(--teal-soft);
       border: 1px solid var(--teal-border);
@@ -609,6 +621,8 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      gap: 0.35rem;
+      flex-wrap: wrap;
     }
     .icon-btn {
       background: transparent;
@@ -629,15 +643,86 @@
 
     .row-example {
       grid-column: 1 / -1;
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-      padding-top: 0.35rem;
+      font-size: 0.94rem;
+      color: var(--ink-note);
+      padding-top: 0.4rem;
       border-top: 1px dashed var(--border);
-      line-height: 1.45;
+      line-height: 1.52;
     }
     .row-example strong {
       color: var(--ink);
       font-weight: 600;
+    }
+
+    /* Subcategory Filter Pills & Collapsible Tables */
+    .subcat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-bottom: 0.95rem;
+    }
+    .subcat-pill {
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 110ms ease;
+    }
+    .subcat-pill:hover { background: var(--surface-muted); color: var(--ink); }
+    .subcat-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+    .ref-details {
+      margin-bottom: 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .ref-details summary {
+      padding: 0.65rem 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary-ink);
+      cursor: pointer;
+      background: var(--surface-muted);
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ref-details summary::-webkit-details-marker { display: none; }
+    .ref-details summary::after {
+      content: '▸ Expand';
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-subtle);
+    }
+    .ref-details[open] summary::after { content: '▾ Collapse'; }
+    .ref-details-body { padding: 0.75rem 0.95rem 0.2rem; }
+
+    /* Compact Mode */
+    .compact .phrase-row {
+      padding: 0.52rem 0.9rem;
+      gap: 0.3rem 1rem;
+    }
+    .compact .meaning-en { font-size: 0.92rem; }
+    .compact .spoken-ro { font-size: 0.96rem; }
+    .compact .spoken-hi { font-size: 0.88rem; }
+    .compact .row-example,
+    .compact .subcat-label-inline { display: none; }
+    .compact .blore-inline {
+      font-size: 0.78rem;
+      padding: 0.14rem 0.45rem;
+      margin-top: 0.1rem;
     }
 
     /* Flashcard 3D Flip Studio */
@@ -686,6 +771,7 @@
     }
     .flashcard-3d {
       position: relative;
+      display: grid;
       width: 100%;
       min-height: 270px;
       transform-style: preserve-3d;
@@ -694,8 +780,8 @@
     }
     .flashcard-3d.flipped { transform: rotateY(180deg); }
     .fc-face {
-      position: absolute;
-      inset: 0;
+      grid-area: 1 / 1;
+      min-height: 270px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       background: var(--surface);
@@ -707,7 +793,7 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .fc-face.fc-back { transform: rotateY(180deg); overflow-y: auto; }
+    .fc-face.fc-back { transform: rotateY(180deg); }
     .fc-prompt {
       font-size: 1.4rem;
       font-weight: 800;
@@ -860,7 +946,7 @@
       <div class="mode-nav" role="tablist" aria-label="Workspace modes">
         <button class="mode-btn active" data-mode="explorer">Lessons</button>
         <button class="mode-btn" data-mode="flashcards">Flashcards</button>
-        <button class="mode-btn" data-mode="quiz">Quiz <span class="mode-badge" id="quiz-count-badge">30</span></button>
+        <button class="mode-btn" data-mode="quiz">Quiz <span class="mode-badge" id="quiz-count-badge">45</span></button>
         <button class="mode-btn" data-mode="saved">Saved <span class="mode-badge" id="saved-count-badge">0</span></button>
       </div>
 
@@ -888,6 +974,7 @@
           <button class="mobile-pill-btn active" data-mobile-mode="explorer">Lessons</button>
           <button class="mobile-pill-btn" data-mobile-mode="flashcards">Cards</button>
           <button class="mobile-pill-btn" data-mobile-mode="quiz">Quiz</button>
+          <button class="mobile-pill-btn" data-mobile-mode="saved">Saved</button>
           <button class="mobile-pill-btn" id="mobile-theme-btn" aria-label="Toggle Dark Mode">🌙</button>
         </div>
       </header>
@@ -902,6 +989,7 @@
         <div class="filter-pills">
           <label class="chip-toggle teal" id="blore-label"><input type="checkbox" id="blore-toggle"> Bangalore Spoken</label>
           <label class="chip-toggle" id="kn-label"><input type="checkbox" id="kn-toggle"> Show ಕನ್ನಡ Script</label>
+          <label class="chip-toggle" id="compact-label"><input type="checkbox" id="compact-toggle"> Compact</label>
         </div>
       </div>
 
@@ -927,6 +1015,7 @@
                 <select class="panel-select" id="fc-topic-select"></select>
               </label>
               <label class="chip-toggle teal"><input type="checkbox" id="fc-blore-only"> Bangalore Spoken Only</label>
+              <label class="chip-toggle"><input type="checkbox" id="fc-reverse-toggle"> Reverse (Kn → En)</label>
               <button class="sm-btn" id="fc-shuffle">🔀 Shuffle</button>
               <span class="meta-pill" id="fc-mastered-pill">Got it: 0</span>
               <span style="margin-left:auto;font-size:0.84rem;font-weight:700;" id="fc-progress">0 / 0</span>
@@ -946,8 +1035,12 @@
                 </div>
 
                 <div class="fc-face fc-back">
-                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
                     <span class="subcat-label-inline" id="fc-subcat-back">Spoken Kannada</span>
+                    <div style="display:flex;gap:0.35rem;">
+                      <button class="icon-btn hidden" id="fc-speak-btn" title="Listen (Kannada TTS)">🔊</button>
+                      <button class="icon-btn" id="fc-copy-btn" title="Copy phrase">Copy</button>
+                    </div>
                   </div>
                   <div class="fc-back-body">
                     <div class="spoken-ro" id="fc-ro" style="font-size:1.25rem;"></div>
@@ -964,8 +1057,8 @@
             <div class="fc-nav">
               <button class="sm-btn" id="fc-prev">← Prev</button>
               <button class="primary-btn" id="fc-reveal">Flip Card (Space)</button>
-              <button class="btn-warn hidden" id="fc-review-btn">↻ Review Again</button>
-              <button class="btn-success hidden" id="fc-gotit-btn">✓ Got It</button>
+              <button class="btn-warn hidden" id="fc-review-btn">↻ Review Again (R)</button>
+              <button class="btn-success hidden" id="fc-gotit-btn">✓ Got It (G)</button>
               <button class="sm-btn" id="fc-next">Next →</button>
             </div>
           </div>
@@ -977,7 +1070,7 @@
             <div class="panel-controls">
               <label style="font-size:0.84rem;font-weight:700;">Focus:
                 <select class="panel-select" id="quiz-topic-select">
-                  <option value="all">All Topics (30 Qs)</option>
+                  <option value="all">All Topics (45 Qs)</option>
                   <option value="verbs">Verbs &amp; Tenses</option>
                   <option value="conditionals">Conditionals &amp; Possibility</option>
                   <option value="negatives">Negatives &amp; Prohibitions</option>
@@ -1000,6 +1093,7 @@
               <div class="quiz-stats">
                 <span class="meta-pill">Score: <span id="quiz-score">0/0</span></span>
                 <span class="meta-pill accent">Streak: <span id="quiz-streak">0</span></span>
+                <span class="meta-pill" id="quiz-best-pill">Best: —</span>
               </div>
             </div>
             <div class="progress-track"><div class="progress-fill" id="quiz-progress-bar" style="width:0%;"></div></div>
@@ -1572,7 +1666,7 @@
 
       // PDF 28: Self-Introduction Test
       { id: `pe-stay-at`, topic: `people`, subcat: `Self-Introduction (PDF)`, en: `I stay at <place>`, kn: `<place>-ನಲ್ಲಿ ಇದ್ದೀನಿ / <place>-ನಲ್ಲಿ ವಾಸ ಇದ್ದೀನಿ`, hi: `<place>-नल्ली इद्दीनी / <place>-नल्ली वासा इद्दीनी`, ro: `<place>nalli iddini / <place>nalli vaasa iddini` },
-      { id: `pe-blore-years-alt`, topic: `people`, subcat: `Self-Introduction (PDF)`, en: `I have been in Bangalore for N years`, kn: `ನಾನು Bangalore-ನಲ್ಲಿ ಇದ್ದು N ವರ್ಷ(ಗಳು) ಆದುವು / ಆಯಿತು`, hi: `नानू Bangalore-नल्ली इद्दू N वर्षा(गळू) आदुवू / आयितू`, ro: `nanu Bangalore-nalli iddu NNN varsha(gaLu) aaduvu / aayitu`, note: `sumaaru = roughly/approximately.` },
+      { id: `pe-blore-years-alt`, topic: `people`, subcat: `Self-Introduction (PDF)`, en: `I have been in Bangalore for N years`, kn: `ನಾನು Bangalore-ನಲ್ಲಿ ಇದ್ದು N ವರ್ಷ(ಗಳು) ಆದುವು / ಆಯಿತು`, hi: `नानू Bangalore-नल्ली इद्दू N वर्षा(गळू) आदुवू / आयितू`, ro: `nanu Bangalore-nalli iddu N varsha(gaLu) aaduvu / aayitu`, note: `sumaaru = roughly/approximately.` },
       { id: `pe-bought-simple`, topic: `people`, subcat: `Shopping / Buying (PDF)`, en: `I bought ___`, kn: `ನಾನು ___ (ಅನ್ನು) ಕೊಂಡೆ`, hi: `नानू ___ (अन्नू) कोंडे`, ro: `naanu ___ (annu) konDe` },
 
       // PDF 29 & 30: Conditional Sentences
@@ -1620,7 +1714,22 @@
       { id: `q27`, category: `conditionals`, question: `What does "ನಿಮಗೆ ಜ್ವರ ಇದ್ದಿದ್ರೆ office-ಗೆ ಬರಬಾರದಿತ್ತು (barabaaradittu)" mean?`, prompt: `Unfulfilled Past Condition`, options: [`If you had fever, you shouldn't have come to office`, `If you have fever, come to office tomorrow`, `You have no fever today`, `When will you come to office?`], correctIndex: 0, explanation: `"-iddidre ... -baaradittu" expresses an unfulfilled past condition ("shouldn't have done").` },
       { id: `q28`, category: `services`, question: `How do you say "I thought it was one-way" in Spoken Kannada?`, prompt: `Reporting thoughts with "anta"`, options: [`ಇದು ಒನ್-ವೇ ಅಂತ ಅಂದುಕೊಂಡೆ (anta andukonde)`, `ಇದು ಒನ್-ವೇ ಅಂತ ಗೊತ್ತಿಲ್ಲ (gottilla)`, `ಇದು ಒನ್-ವೇ ಅಲ್ಲ (alla)`, `ಇದು ಟೂ-ವೇನಾ? (two-way-na?)`], correctIndex: 0, explanation: `"anta andukonde" is the everyday Bangalore spoken way to say "I thought that...".` },
       { id: `q29`, category: `daily`, question: `What is the respectful Kannada phrase commonly used for one's spouse (like Hindi gharwale)?`, prompt: `Relationships`, options: [`ನಮ್ಮ ಮನೆಯವರು (namma maneyawaru)`, `ನಮ್ಮ ಅತ್ತಿಗೆ (namma attige)`, `ನಮ್ಮ ಅಳಿಯ (namma aLiya)`, `ನಮ್ಮ ಸೋದರಮಾವ (sodara-maava)`], correctIndex: 0, explanation: `mane (house) + -yawaru = maneyawaru, a respectful term for one's spouse.` },
-      { id: `q30`, category: `animals`, question: `How do you say "The AC is not working / spoilt" in this room?`, prompt: `Home & Office Repair`, options: [`ಈ room-ನಲ್ಲಿ AC ಕೆಲಸ ಮಾಡ್ತಾ ಇಲ್ಲ / ಕೆಟ್ಟೋಗಿದೆ`, `ಈ room-ನಲ್ಲಿ AC ಬಿಸಿ ಇದೆ`, `ಈ room-ನಲ್ಲಿ AC ತುಂಬಾ ದೂರ ಇದೆ`, `ಈ room-ನಲ್ಲಿ AC ಒಣಗಿದೆ`], correctIndex: 0, explanation: `kelasa maaDta illa = not working; keTTogide (keTTu + hOgide) = spoilt/damaged.` }
+      { id: `q30`, category: `daily`, question: `How do you say "The AC is not working / spoilt" in this room?`, prompt: `Home & Office Repair`, options: [`ಈ room-ನಲ್ಲಿ AC ಕೆಲಸ ಮಾಡ್ತಾ ಇಲ್ಲ / ಕೆಟ್ಟೋಗಿದೆ`, `ಈ room-ನಲ್ಲಿ AC ಬಿಸಿ ಇದೆ`, `ಈ room-ನಲ್ಲಿ AC ತುಂಬಾ ದೂರ ಇದೆ`, `ಈ room-ನಲ್ಲಿ AC ಒಣಗಿದೆ`], correctIndex: 0, explanation: `kelasa maaDta illa = not working; keTTogide (keTTu + hOgide) = spoilt/damaged.` },
+      { id: `q31`, category: `verbs`, question: `Which verb is used for playing percussion instruments like tabla or mridanga (vs. veena/flute)?`, prompt: `Musical Instruments`, options: [`ಬಾರಿಸು (baarisu)`, `ನುಡಿಸು (nuDisu)`, `ಮುಳುಗು (muLugu)`, `ತಲುಪು (talupu)`], correctIndex: 0, explanation: `Use nuDisu for string/wind instruments (veena, flute, harmonium) and baarisu for percussion (tabla, mridanga).` },
+      { id: `q32`, category: `verbs`, question: `What is the polite way to say "Please go ahead and do it" (कर दीजिए)?`, prompt: `Polite Action Suffix`, options: [`ಮಾಡಿಬಿಡಿ (maaDibiDi)`, `ಮಾಡಬೇಡ (maaDabēDa)`, `ಮಾಡಲಿಲ್ಲ (maaDalilla)`, `ಮಾಡುವೆನು (maaDuvenu)`], correctIndex: 0, explanation: `Adding -biDi to the verb stem (maaDi + biDi = maaDibiDi) turns an instruction into a polite "please go ahead and do it".` },
+      { id: `q33`, category: `verbs`, question: `How do you say "He is about to go" using the near-future form of hōgu?`, prompt: `Near Future`, options: [`ಅವನು ಹೋಗಲಿದ್ದಾನೆ (avanu hōgaliddāne)`, `ಅವನು ಹೋದನು (avanu hōdanu)`, `ಅವನು ಹೋಗಬೇಡ (avanu hōgabēDa)`, `ಅವನು ಹೋಗಲಿಲ್ಲ (avanu hōgalilla)`], correctIndex: 0, explanation: `Adding -aliddāne to the root ("hōgaliddāne") expresses "is about to go".` },
+      { id: `q34`, category: `bangalore`, question: `In Bangalore Spoken Kannada, how is "ನಿಲ್ಲಬೇಡಿ (nillabēDi — don't stand)" commonly contracted?`, prompt: `Drop the middle "-la-"`, options: [`nilbēDi`, `nillisade`, `nilluvudilla`, `nilliri`], correctIndex: 0, explanation: `Bangalore speech often drops the middle "-la-" in nillabēDi → nilbēDi.` },
+      { id: `q35`, category: `negatives`, question: `Which suffix turns a verb into past negative ("did not") for ALL pronouns (Naanu, Neenu, Neevu, Avanu, AvaLu)?`, prompt: `Past Negative Ending`, options: [`-ಲಿಲ್ಲ (-lilla)`, `-ವುದಿಲ್ಲ (-vudilla)`, `-ಬೇಡ (-bēDa)`, `-ಅಲ್ಲಿ (-alli)`], correctIndex: 0, explanation: `Past negative uses -lilla (e.g., kelasa maaDalilla) across all genders and respect levels.` },
+      { id: `q36`, category: `negatives`, question: `How do you distinguish "I can't work today" from "I won't work today"?`, prompt: `Capability vs. Refusal`, options: [`ಮಾಡೋಕೆ ಆಗೊಲ್ಲ (can't) vs. ಮಾಡೊಲ್ಲ (won't)`, `ಮಾಡೊಲ್ಲ (can't) vs. ಮಾಡೋಕೆ ಆಗೊಲ್ಲ (won't)`, `ಮಾಡಲಿಲ್ಲ (can't) vs. ಮಾಡಬೇಡಿ (won't)`, `ಮಾಡಿದ್ದೀನಿ (can't) vs. ಮಾಡ್ತೀನಿ (won't)`], correctIndex: 0, explanation: `maaDoke aagolla expresses inability ("can't"), while maaDolla expresses refusal/won't.` },
+      { id: `q37`, category: `opposites`, question: `Which word means "Warm" (as in warm milk) vs. "Cold"?`, prompt: `Temperature Words`, options: [`ಬೆಚ್ಚಗೆ (bechchage) = Warm · ತಣ್ಣಗೆ (taNNage) = Cold`, `ಬಿಸಿ (bisi) = Warm · ಸುಡುತ್ತಾ (suDtaa) = Cold`, `ತಂಪು (tampu) = Warm · ಬಿಸಿಲು (bisilu) = Cold`, `ಹಗುರ (hagura) = Warm · ಭಾರ (bhāra) = Cold`], correctIndex: 0, explanation: `bechchage means warm ("haalu bechchage ide"), while taNNage means cold.` },
+      { id: `q38`, category: `opposites`, question: `How do you say "outside side" using ಆಚೆ (aache)?`, prompt: `Combining Direction Roots`, options: [`ಆಚೆ ಕಡೆ (aache kaDe)`, `ಆಚೆಗಡೆ (aachegaDe)`, `ಒಳಗಡೆ (oLagaDe)`, `ಮೇಲ್ಗಡೆ (melgaDe)`], correctIndex: 0, explanation: `While oLagaDe and eDagaDe take -gaDe, "aache" pairs as "aache kaDe" (never aachegaDe).` },
+      { id: `q39`, category: `vocab`, question: `What is the three-stage pattern from raw pod → dried whole gram → split dal for avare?`, prompt: `Produce & Pulses`, options: [`ಅವರೆಕಾಯಿ → ಅವರೆಕಾಳು → ಅವರೆಬೇಳೆ`, `ಅವರೆಬೇಳೆ → ಅವರೆಕಾಳು → ಅವರೆಕಾಯಿ`, `ಅವರೆಕಾಳು → ಅವರೆಕಾಯಿ → ಅವರೆಸೊಪ್ಪು`, `ಹಸಿ ಅವರೆ → ಒಣ ಅವರೆ → ನಾಟಿ ಅವರೆ`], correctIndex: 0, explanation: `kaayi (raw pod) → kaaLu (dried whole gram) → beLe (split pulse/dal).` },
+      { id: `q40`, category: `conditionals`, question: `Which two forms mean the same thing for a negative condition ("If he doesn't come")?`, prompt: `Negative Conditionals`, options: [`ಬರದೆ ಇದ್ದರೆ = ಬರಲಿಲ್ಲ ಅಂದರೆ (barade iddare / baralilla andare)`, `ಬಂದರೆ = ಬರಬೇಡಿ (bandare / barabēDi)`, `ಬಂದರೂ = ಬರಬಹುದು (bandaroo / barabahudu)`, `ಬರ್ತಾ ಇದ್ದರೆ = ಬಂದಿದ್ದಿದ್ರೆ`], correctIndex: 0, explanation: `-ade iddare and -alilla andare are interchangeable for negative conditions.` },
+      { id: `q41`, category: `conditionals`, question: `How do you say "Even if he has read so much, he has no common sense"?`, prompt: `"Even if" (-aranoo)`, options: [`ಅವನು ಅಷ್ಟೊಂದು ಓದಿದ್ದರೂ ಅವನಿಗೆ ಬುದ್ಧಿ ಇಲ್ಲ`, `ಅವನು ಓದದೆ ಇದ್ದರೆ fail ಆಗ್ತಾನೆ`, `ಅವನು ಓದಿದ್ರೂ ಓದಿರಬಹುದು`, `ಅವನು ಓದಬಾರದಿತ್ತು`], correctIndex: 0, explanation: `-aroo / -aranoo ("ōdiddaranoo") expresses "even if", and buddhi illa means lacking common sense.` },
+      { id: `q42`, category: `services`, question: `At a pharmacy, how do you ask "Put it in a cover, and give"?`, prompt: `Pharmacy Scenario`, options: [`Cover ಅಲ್ಲಿ ಹಾಕಿ-ಬಿಟ್ಟು ಕೊಡಿ (haaki-biTTu koDi)`, `Cover ಅಲ್ಲಿ ತೋರಿಸಿ (tOrisi)`, `Cover ಅಲ್ಲಿ ಮರೆತುಬಿಟ್ಟೆ (maretubiTTe)`, `Cover ಅಲ್ಲಿ ಕಾಯಿರಿ (kaayiri)`], correctIndex: 0, explanation: `haaki-biTTu koDi literally means "put it in and give" (Hindi: डाल के दे दीजिए).` },
+      { id: `q43`, category: `services`, question: `How do you ask "Is the bank open or closed today?"`, prompt: `Bank Status`, options: [`ಇವತ್ತು bank ತೆರೆದಿದ್ಯಾ / ಮುಚ್ಚಿದ್ಯಾ? (tegedidya / mucchidya?)`, `ಇವತ್ತು bank ಎಷ್ಟು ಹೊತ್ತು ಕಾಯಲಿ?`, `ಇವತ್ತು bank-ನಲ್ಲಿ discount ಇದೆಯಾ?`, `ಇವತ್ತು bank left-ಆ?`], correctIndex: 0, explanation: `te're'/tegedidya = open, muchchu/mucchidya = closed.` },
+      { id: `q44`, category: `animals`, question: `Which pair correctly matches Spider and Earthworm?`, prompt: `Insects & Nature`, options: [`ಜೇಡ (je'Da) = Spider · ಎರೆ ಹುಳು (ere' huLu) = Earthworm`, `ಜಿರಳೆ (jiraLe) = Spider · ಸೊಳ್ಳೆ (soLLe) = Earthworm`, `ಇರುವೆ (iruve) = Spider · ನೊಣ (noNa) = Earthworm`, `ತಿಗಣೆ (tigaNe) = Spider · ಮೀನು (meenu) = Earthworm`], correctIndex: 0, explanation: `je'Da is spider (je'Dara bale' = spider web) and ere' huLu is earthworm.` },
+      { id: `q45`, category: `animals`, question: `Which bird/animal names are commonly used as insults in heated arguments or road rage?`, prompt: `Cultural Watchouts`, options: [`ಗೂಬೆ (gūbe = owl), ನಾಯಿ (nāyi = dog), ಕತ್ತೆ (katte = donkey)`, `ನವಿಲು (navilu = peacock), ಗಿಳಿ (giLi = parrot), ಹಂಸ (haṃsa = swan)`, `ಹಸು (hasu = cow), ಜಿಂಕೆ (jinke = deer), ಮೊಲ (mola = rabbit)`, `ಕೋಗಿಲೆ (kōgile = cuckoo), ಮಿಂಚುಳ್ಳಿ (minchuLLi = kingfisher)`], correctIndex: 0, explanation: `gūbe (owl/dumb), nāyi (dog), and katte (donkey/lazy) double as insults in heated arguments.` }
     ];
 
     // === STATE ===
@@ -1628,9 +1737,12 @@
     let state = {
       mode: `explorer`,
       activeTopic: `pronouns`,
+      subcatByTopic: {},
       search: ``,
       showKn: false,
       bloreOnly: false,
+      compactMode: false,
+      showVerbTables: false,
       theme: `light`,
       savedIds: [],
       quizBest: null
@@ -1642,7 +1754,59 @@
       if (typeof saved.quizBest === `number`) state.quizBest = saved.quizBest;
       if (saved.theme === `dark` || saved.theme === `light`) state.theme = saved.theme;
       if (typeof saved.showKn === `boolean`) state.showKn = saved.showKn;
+      if (typeof saved.compactMode === `boolean`) state.compactMode = saved.compactMode;
+      if (typeof saved.showVerbTables === `boolean`) state.showVerbTables = saved.showVerbTables;
     } catch (_) {}
+
+    let knVoice = null;
+    function refreshVoices() {
+      if (!(`speechSynthesis` in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      knVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(`kn`)) || null;
+    }
+    refreshVoices();
+    if (`speechSynthesis` in window && `onvoiceschanged` in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        const hadVoice = Boolean(knVoice);
+        refreshVoices();
+        if (Boolean(knVoice) !== hadVoice) {
+          renderAll();
+          if (state.mode === `flashcards`) renderFlashcard();
+        }
+      };
+    }
+
+    function speakText(text) {
+      if (!knVoice || !text || !(`speechSynthesis` in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = knVoice;
+      u.lang = `kn-IN`;
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function copyText(text, btn) {
+      if (!text) return;
+      const finish = () => {
+        if (!btn) return;
+        const prev = btn.textContent;
+        btn.textContent = `✓`;
+        setTimeout(() => { btn.textContent = prev; }, 1100);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish).catch(() => {});
+      } else {
+        const ta = document.createElement(`textarea`);
+        ta.value = text;
+        ta.style.position = `fixed`;
+        ta.style.opacity = `0`;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand(`copy`); finish(); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+    }
 
     function applyTheme() {
       document.documentElement.setAttribute(`data-theme`, state.theme);
@@ -1659,6 +1823,11 @@
       knToggleEl.checked = state.showKn;
       document.getElementById(`kn-label`).classList.toggle(`checked`, state.showKn);
     }
+    const compactToggleEl = document.getElementById(`compact-toggle`);
+    if (compactToggleEl) {
+      compactToggleEl.checked = state.compactMode;
+      document.getElementById(`compact-label`).classList.toggle(`checked`, state.compactMode);
+    }
 
     function persist() {
       try {
@@ -1666,7 +1835,9 @@
           savedIds: state.savedIds,
           quizBest: state.quizBest,
           theme: state.theme,
-          showKn: state.showKn
+          showKn: state.showKn,
+          compactMode: state.compactMode,
+          showVerbTables: state.showVerbTables
         }));
       } catch (_) {}
     }
@@ -1730,26 +1901,37 @@
     // === RENDER EXPLORER (CLEAN PHRASEBOOK LIST) ===
     function renderExplorer() {
       const container = document.getElementById(`topics-container`);
+      container.classList.toggle(`compact`, state.compactMode);
       const filtered = getFilteredEntries(false);
       const isSearching = Boolean(state.search.trim());
-      const hasFilter = Boolean(isSearching || state.bloreOnly || state.mode === `saved`);
+      const hasSubcatFilter = Object.values(state.subcatByTopic).some(v => v && v !== `all`);
+      const hasFilter = Boolean(isSearching || state.bloreOnly || hasSubcatFilter);
 
-      document.getElementById(`stat-best-pill`).textContent = state.quizBest !== null ? `Quiz Best: ${state.quizBest}%` : `Quiz Best: —`;
+      const bestText = state.quizBest !== null ? `${state.quizBest}%` : `—`;
+      document.getElementById(`stat-best-pill`).textContent = `Quiz Best: ${bestText}`;
+      const quizBestEl = document.getElementById(`quiz-best-pill`);
+      if (quizBestEl) quizBestEl.textContent = `Best: ${bestText}`;
       document.getElementById(`saved-count-badge`).textContent = state.savedIds.length;
-
-      document.getElementById(`match-summary`).textContent = state.mode === `saved`
-        ? `${filtered.length} saved phrase(s)`
-        : isSearching
-          ? `${filtered.length} match(es) across all topics`
-          : `${filtered.length} phrase(s)`;
-      document.getElementById(`btn-reset-filters`).classList.toggle(`hidden`, !hasFilter);
+      initFlashcardSelect();
 
       const visibleTopics = TOPICS.filter(t => isSearching || state.mode === `saved` || state.activeTopic === `all` || t.id === state.activeTopic);
       let html = ``;
+      let shownCount = 0;
 
       visibleTopics.forEach(t => {
-        const items = filtered.filter(e => e.topic === t.id);
-        if (items.length === 0) return;
+        const topicItems = filtered.filter(e => e.topic === t.id);
+        if (topicItems.length === 0) return;
+
+        // Collect unique subcategories in order
+        const subcatCounts = new Map();
+        topicItems.forEach(e => {
+          subcatCounts.set(e.subcat, (subcatCounts.get(e.subcat) || 0) + 1);
+        });
+        const activeSubcat = state.subcatByTopic[t.id] || `all`;
+        const items = activeSubcat !== `all` && subcatCounts.has(activeSubcat)
+          ? topicItems.filter(e => e.subcat === activeSubcat)
+          : topicItems;
+        shownCount += items.length;
 
         html += `<section class="topic-block">
           <div class="topic-heading">
@@ -1768,15 +1950,31 @@
           html += renderVerbTables();
         }
 
+        if (subcatCounts.size > 1 && !isSearching) {
+          html += `<div class="subcat-pills" data-topic-pills="${t.id}">
+            <button class="subcat-pill ${activeSubcat === `all` ? `active` : ``}" data-subcat="all">All (${topicItems.length})</button>`;
+          subcatCounts.forEach((cnt, sc) => {
+            html += `<button class="subcat-pill ${activeSubcat === sc ? `active` : ``}" data-subcat="${sc.replace(/"/g, `&quot;`)}">${sc} (${cnt})</button>`;
+          });
+          html += `</div>`;
+        }
+
         html += `<div class="phrase-list">`;
         items.forEach(e => { html += renderRow(e); });
         html += `</div></section>`;
       });
 
+      document.getElementById(`match-summary`).textContent = state.mode === `saved`
+        ? (isSearching ? `${shownCount} matching saved phrase(s)` : `${shownCount} saved phrase(s)`)
+        : isSearching
+          ? `${shownCount} match(es) across all topics`
+          : `${shownCount} phrase(s)`;
+      document.getElementById(`btn-reset-filters`).classList.toggle(`hidden`, !hasFilter);
+
       if (!html) {
         html = `<div class="flashcard-panel" style="text-align:center;padding:2.5rem;">
-          <p style="margin:0 0 0.85rem;font-weight:700;">No matching phrases found.</p>
-          <button class="primary-btn" onclick="resetAllFilters()">Reset Filters</button>
+          <p style="margin:0 0 0.85rem;font-weight:700;">${state.mode === `saved` && !hasFilter ? `No saved phrases yet. Click "☆ Save" on any phrase to bookmark it here.` : `No matching phrases found.`}</p>
+          ${hasFilter ? `<button class="primary-btn" onclick="resetAllFilters()">Reset Filters</button>` : ``}
         </div>`;
       }
 
@@ -1785,6 +1983,32 @@
       container.querySelectorAll(`[data-save-id]`).forEach(btn => {
         btn.addEventListener(`click`, () => toggleSave(btn.dataset.saveId));
       });
+      container.querySelectorAll(`[data-copy-id]`).forEach(btn => {
+        btn.addEventListener(`click`, () => {
+          const item = ENTRIES.find(x => x.id === btn.dataset.copyId);
+          if (item) copyText(`${item.ro}${item.kn ? ` — ${item.kn}` : ``}`, btn);
+        });
+      });
+      container.querySelectorAll(`[data-speak-id]`).forEach(btn => {
+        btn.addEventListener(`click`, () => {
+          const item = ENTRIES.find(x => x.id === btn.dataset.speakId);
+          if (item && item.kn) speakText(item.kn);
+        });
+      });
+      container.querySelectorAll(`[data-topic-pills] .subcat-pill`).forEach(btn => {
+        btn.addEventListener(`click`, () => {
+          const topicId = btn.closest(`[data-topic-pills]`).dataset.topicPills;
+          state.subcatByTopic[topicId] = btn.dataset.subcat;
+          renderExplorer();
+        });
+      });
+      const verbDetails = document.getElementById(`verb-tables-details`);
+      if (verbDetails) {
+        verbDetails.addEventListener(`toggle`, () => {
+          state.showVerbTables = verbDetails.open;
+          persist();
+        });
+      }
     }
 
     function renderVerbTables() {
@@ -1801,7 +2025,10 @@
         t2 += `<tr><td><strong>${r.tense}</strong><br><small style="color:var(--ink-muted);">${r.en}</small></td><td><strong>${r.ro}</strong><br><span class="spoken-hi">${r.hi}</span>${state.showKn ? `<br><span class="spoken-kn">${r.kn}</span>` : ``}</td><td>${r.suffix}</td></tr>`;
       });
       t2 += `</tbody></table></div>`;
-      return t1 + t2;
+      return `<details class="ref-details" id="verb-tables-details" ${state.showVerbTables ? `open` : ``}>
+        <summary>Tense &amp; Pronoun Ending Reference Tables</summary>
+        <div class="ref-details-body">${t1}${t2}</div>
+      </details>`;
     }
 
     function renderRow(e) {
@@ -1818,6 +2045,8 @@
           ${e.blore ? `<div class="blore-inline"><span class="blore-tag">Blore Spoken</span>${e.blore}${e.formal ? ` <span style="opacity:0.75;">(Formal: ${e.formal})</span>` : ``}</div>` : ``}
         </div>
         <div class="col-actions">
+          ${knVoice && e.kn ? `<button class="icon-btn" data-speak-id="${e.id}" title="Listen (Kannada TTS)" aria-label="Listen">🔊</button>` : ``}
+          <button class="icon-btn" data-copy-id="${e.id}" title="Copy phrase">Copy</button>
           <button class="icon-btn ${isSaved ? `saved` : ``}" data-save-id="${e.id}" title="Save phrase">${isSaved ? `★ Saved` : `☆ Save`}</button>
         </div>
         ${e.note ? `<div class="row-example"><strong>Example / Note:</strong> ${e.note}</div>` : ``}
@@ -1833,10 +2062,10 @@
     }
 
     function resetAllFilters() {
-      state.activeTopic = `all`;
+      if (state.mode !== `saved`) state.activeTopic = `all`;
+      state.subcatByTopic = {};
       state.search = ``;
       state.bloreOnly = false;
-      if (state.mode === `saved`) state.mode = `explorer`;
       document.getElementById(`search-input`).value = ``;
       document.getElementById(`search-clear`).classList.remove(`visible`);
       document.getElementById(`blore-toggle`).checked = false;
@@ -1848,52 +2077,109 @@
     let fcDeck = [];
     let fcIndex = 0;
     let fcMastered = new Set();
+    let fcDeckTotal = 0;
+    let fcDone = false;
 
     function initFlashcardSelect() {
       const sel = document.getElementById(`fc-topic-select`);
+      if (!sel) return;
+      const prev = sel.value || `all`;
       sel.innerHTML = `<option value="all">All Topics (${ENTRIES.length})</option>` +
+        `<option value="saved">Saved Phrases (${state.savedIds.length})</option>` +
         TOPICS.map(t => `<option value="${t.id}">${t.title}</option>`).join(``);
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
     }
 
     function buildFlashcardDeck() {
       const t = document.getElementById(`fc-topic-select`).value;
       const bloreOnly = document.getElementById(`fc-blore-only`).checked;
-      fcDeck = ENTRIES.filter(e => (t === `all` || e.topic === t) && (!bloreOnly || e.blore));
+      fcDeck = ENTRIES.filter(e => {
+        if (t === `saved`) {
+          if (!state.savedIds.includes(e.id)) return false;
+        } else if (t !== `all` && e.topic !== t) {
+          return false;
+        }
+        if (bloreOnly && !e.blore) return false;
+        return true;
+      });
       fcIndex = 0;
       fcMastered.clear();
+      fcDeckTotal = fcDeck.length;
+      fcDone = false;
       renderFlashcard();
     }
 
     function setFlashcardFlipped(flipped) {
       const card = document.getElementById(`fc-card-3d`);
-      card.classList.toggle(`flipped`, flipped);
+      card.classList.toggle(`flipped`, flipped && !fcDone && fcDeck.length > 0);
       document.getElementById(`fc-reveal`).textContent = flipped ? `Show Front (Space)` : `Flip Card (Space)`;
-      document.getElementById(`fc-review-btn`).classList.toggle(`hidden`, !flipped || fcDeck.length === 0);
-      document.getElementById(`fc-gotit-btn`).classList.toggle(`hidden`, !flipped || fcDeck.length === 0);
+      const showRatings = flipped && !fcDone && fcDeck.length > 0;
+      document.getElementById(`fc-review-btn`).classList.toggle(`hidden`, !showRatings);
+      document.getElementById(`fc-gotit-btn`).classList.toggle(`hidden`, !showRatings);
     }
 
     function renderFlashcard() {
       setFlashcardFlipped(false);
       document.getElementById(`fc-mastered-pill`).textContent = `Got it: ${fcMastered.size}`;
 
+      const promptEl = document.getElementById(`fc-prompt`);
+      const speakBtn = document.getElementById(`fc-speak-btn`);
+      const saveBtn = document.getElementById(`fc-save-btn`);
+
+      if (fcDone && fcDeckTotal > 0) {
+        document.getElementById(`fc-progress`).textContent = `${fcDeckTotal} / ${fcDeckTotal}`;
+        document.getElementById(`fc-progress-bar`).style.width = `100%`;
+        document.getElementById(`fc-subcat`).textContent = `Complete`;
+        promptEl.innerHTML = `<div style="font-size:2rem;margin-bottom:0.4rem;">🎉</div>
+          <div>Deck Complete!</div>
+          <div style="font-size:0.9rem;font-weight:500;color:var(--ink-muted);margin:0.4rem 0 0.9rem;">All ${fcDeckTotal} cards marked "Got It".</div>
+          <button class="primary-btn" id="fc-restart-btn" type="button">Practice Again</button>`;
+        saveBtn.classList.add(`hidden`);
+        const restartBtn = document.getElementById(`fc-restart-btn`);
+        if (restartBtn) restartBtn.addEventListener(`click`, e => { e.stopPropagation(); buildFlashcardDeck(); });
+        return;
+      }
+
+      saveBtn.classList.remove(`hidden`);
+
       if (fcDeck.length === 0) {
         document.getElementById(`fc-progress`).textContent = `0 / 0`;
         document.getElementById(`fc-progress-bar`).style.width = `0%`;
-        document.getElementById(`fc-prompt`).textContent = `No cards match this filter.`;
+        document.getElementById(`fc-subcat`).textContent = `Empty`;
+        promptEl.textContent = document.getElementById(`fc-topic-select`).value === `saved`
+          ? `No saved phrases yet. Star phrases in Lessons to drill them here.`
+          : `No cards match this filter.`;
+        saveBtn.classList.add(`hidden`);
         return;
       }
+
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
       const c = fcDeck[fcIndex];
-      const pct = Math.round(((fcIndex + 1) / fcDeck.length) * 100);
-      document.getElementById(`fc-progress`).textContent = `${fcIndex + 1} / ${fcDeck.length}`;
-      document.getElementById(`fc-progress-bar`).style.width = `${pct}%`;
+      const reverse = document.getElementById(`fc-reverse-toggle`).checked;
+      const doneCount = fcMastered.size;
+      const pct = fcDeckTotal ? Math.round(((doneCount + (fcIndex + 1) / Math.max(fcDeck.length, 1)) / (fcDeckTotal + 1)) * 100) : 0;
+      document.getElementById(`fc-progress`).textContent = `${fcIndex + 1} / ${fcDeck.length} left`;
+      document.getElementById(`fc-progress-bar`).style.width = `${Math.min(100, Math.max(pct, Math.round(((fcIndex + 1) / fcDeck.length) * 100)))}%`;
       document.getElementById(`fc-subcat`).textContent = c.subcat;
       document.getElementById(`fc-subcat-back`).textContent = c.subcat;
-      document.getElementById(`fc-prompt`).textContent = c.en;
-      const knEl = document.getElementById(`fc-kn`);
-      knEl.textContent = c.kn || ``;
-      knEl.classList.toggle(`hidden`, !state.showKn || !c.kn);
-      document.getElementById(`fc-hi`).textContent = c.hi || ``;
-      document.getElementById(`fc-ro`).textContent = c.ro || ``;
+
+      if (reverse) {
+        promptEl.innerHTML = `<div class="spoken-ro" style="font-size:1.35rem;">${c.ro || ``}</div>
+          ${c.hi ? `<div class="spoken-hi" style="font-size:1.05rem;margin-top:0.35rem;">${c.hi}</div>` : ``}
+          ${state.showKn && c.kn ? `<div class="spoken-kn" style="margin-top:0.25rem;">${c.kn}</div>` : ``}`;
+        document.getElementById(`fc-ro`).textContent = c.en;
+        document.getElementById(`fc-hi`).textContent = ``;
+        document.getElementById(`fc-kn`).classList.add(`hidden`);
+      } else {
+        promptEl.textContent = c.en;
+        document.getElementById(`fc-ro`).textContent = c.ro || ``;
+        document.getElementById(`fc-hi`).textContent = c.hi || ``;
+        const knEl = document.getElementById(`fc-kn`);
+        knEl.textContent = c.kn || ``;
+        knEl.classList.toggle(`hidden`, !state.showKn || !c.kn);
+      }
+
+      if (speakBtn) speakBtn.classList.toggle(`hidden`, !knVoice || !c.kn);
 
       const bloreEl = document.getElementById(`fc-blore`);
       if (c.blore) { bloreEl.innerHTML = `<span class="blore-tag">Blore Spoken</span>${c.blore}`; bloreEl.classList.remove(`hidden`); }
@@ -1903,7 +2189,6 @@
       if (c.note) { noteEl.textContent = c.note; noteEl.classList.remove(`hidden`); }
       else noteEl.classList.add(`hidden`);
 
-      const saveBtn = document.getElementById(`fc-save-btn`);
       const isSaved = state.savedIds.includes(c.id);
       saveBtn.textContent = isSaved ? `★ Saved` : `☆ Save`;
       saveBtn.classList.toggle(`saved`, isSaved);
@@ -1934,6 +2219,7 @@
         if (state.quizBest === null || pct > state.quizBest) {
           state.quizBest = pct;
           persist();
+          renderAll();
         }
         document.getElementById(`quiz-progress-bar`).style.width = `100%`;
         stage.innerHTML = `<div style="text-align:center;padding:2rem 1rem;">
@@ -2048,6 +2334,13 @@
       renderAll();
     });
 
+    document.getElementById(`compact-toggle`).addEventListener(`change`, e => {
+      state.compactMode = e.target.checked;
+      document.getElementById(`compact-label`).classList.toggle(`checked`, state.compactMode);
+      persist();
+      renderAll();
+    });
+
     document.getElementById(`btn-reset-filters`).addEventListener(`click`, resetAllFilters);
 
     // Theme events
@@ -2066,25 +2359,45 @@
       e.target.closest(`.chip-toggle`).classList.toggle(`checked`, e.target.checked);
       buildFlashcardDeck();
     });
+    document.getElementById(`fc-reverse-toggle`).addEventListener(`change`, e => {
+      e.target.closest(`.chip-toggle`).classList.toggle(`checked`, e.target.checked);
+      renderFlashcard();
+    });
     document.getElementById(`fc-shuffle`).addEventListener(`click`, () => {
       fcDeck = [...fcDeck].sort(() => Math.random() - 0.5);
       fcIndex = 0;
       renderFlashcard();
     });
     document.getElementById(`fc-reveal`).addEventListener(`click`, () => {
+      if (fcDone || !fcDeck.length) return;
       const card = document.getElementById(`fc-card-3d`);
       setFlashcardFlipped(!card.classList.contains(`flipped`));
     });
     document.getElementById(`fc-card-3d`).addEventListener(`click`, e => {
-      if (e.target.closest(`button`)) return;
+      if (fcDone || !fcDeck.length || e.target.closest(`button`)) return;
       const card = document.getElementById(`fc-card-3d`);
       setFlashcardFlipped(!card.classList.contains(`flipped`));
     });
     document.getElementById(`fc-gotit-btn`).addEventListener(`click`, () => {
       if (!fcDeck.length) return;
-      fcMastered.add(fcDeck[fcIndex].id);
-      fcIndex = (fcIndex + 1) % fcDeck.length;
+      const [doneCard] = fcDeck.splice(fcIndex, 1);
+      fcMastered.add(doneCard.id);
+      if (fcDeck.length === 0) {
+        fcDone = true;
+      } else if (fcIndex >= fcDeck.length) {
+        fcIndex = 0;
+      }
       renderFlashcard();
+    });
+    document.getElementById(`fc-copy-btn`).addEventListener(`click`, e => {
+      e.stopPropagation();
+      const c = fcDeck[fcIndex];
+      if (c) copyText(`${c.ro}${c.kn ? ` — ${c.kn}` : ``}`, e.currentTarget);
+    });
+    document.getElementById(`fc-speak-btn`).addEventListener(`click`, e => {
+      e.stopPropagation();
+      const c = fcDeck[fcIndex];
+      if (c && c.kn) speakText(c.kn);
     });
     document.getElementById(`fc-review-btn`).addEventListener(`click`, () => {
       if (!fcDeck.length) return;
@@ -2124,9 +2437,14 @@
         e.preventDefault();
         searchInput.focus();
       } else if (state.mode === `flashcards` && document.activeElement.tagName !== `SELECT`) {
-        if (e.code === `Space`) { e.preventDefault(); document.getElementById(`fc-reveal`).click(); }
-        else if (e.key === `ArrowRight`) document.getElementById(`fc-next`).click();
+        if (e.code === `Space`) {
+          if (document.activeElement.tagName === `BUTTON` && document.activeElement.id !== `fc-reveal`) return;
+          e.preventDefault();
+          document.getElementById(`fc-reveal`).click();
+        } else if (e.key === `ArrowRight`) document.getElementById(`fc-next`).click();
         else if (e.key === `ArrowLeft`) document.getElementById(`fc-prev`).click();
+        else if ((e.key === `g` || e.key === `G`) && !document.getElementById(`fc-gotit-btn`).classList.contains(`hidden`)) document.getElementById(`fc-gotit-btn`).click();
+        else if ((e.key === `r` || e.key === `R`) && !document.getElementById(`fc-review-btn`).classList.contains(`hidden`)) document.getElementById(`fc-review-btn`).click();
       } else if (state.mode === `quiz` && document.activeElement.tagName !== `SELECT`) {
         if ([`1`, `2`, `3`, `4`].includes(e.key)) {
           const opt = document.querySelector(`.quiz-opt[data-opt="${Number(e.key) - 1}"]`);
