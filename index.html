@@ -185,6 +185,33 @@
       background: rgba(255, 255, 255, 0.22);
       color: #fff;
     }
+    .mode-btn.starter-btn {
+      grid-column: 1 / -1;
+      font-weight: 700;
+    }
+    .starter-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.1rem;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+    }
+    .starter-banner-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary-ink);
+      margin: 0 0 0.15rem;
+    }
+    .starter-banner-sub {
+      font-size: 0.82rem;
+      color: var(--ink-note);
+      margin: 0;
+    }
 
     /* Topic Navigation */
     .topic-nav-header {
@@ -1085,7 +1112,8 @@
       </div>
 
       <div class="mode-nav" role="tablist" aria-label="Workspace modes">
-        <button class="mode-btn active" data-mode="explorer">Lessons</button>
+        <button class="mode-btn starter-btn active" data-mode="starter">⭐ Start Here <span class="mode-badge" id="starter-count-badge">0</span></button>
+        <button class="mode-btn" data-mode="explorer">Lessons</button>
         <button class="mode-btn" data-mode="flashcards">Flashcards</button>
         <button class="mode-btn" data-mode="quiz">Quiz <span class="mode-badge" id="quiz-count-badge">45</span></button>
         <button class="mode-btn" data-mode="saved">Saved <span class="mode-badge" id="saved-count-badge">0</span></button>
@@ -1238,7 +1266,8 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav" aria-label="Workspace modes">
-    <button class="mobile-nav-btn active" data-mobile-mode="explorer">Lessons</button>
+    <button class="mobile-nav-btn active" data-mobile-mode="starter">Start</button>
+    <button class="mobile-nav-btn" data-mobile-mode="explorer">Lessons</button>
     <button class="mobile-nav-btn" data-mobile-mode="flashcards">Cards</button>
     <button class="mobile-nav-btn" data-mobile-mode="quiz">Quiz</button>
     <button class="mobile-nav-btn" data-mobile-mode="saved">Saved</button>
@@ -1246,6 +1275,17 @@
 
 
   <script>
+    // === 7 START HERE DAILY SCENARIO GROUPS ===
+    const STARTER_TOPICS = [
+      { id: `s-polite`, kicker: `Start Here · Daily Essentials`, title: `Polite People Basics & Everyday Glue`, calloutTitle: `The Glue of Spoken Kannada`, callout: `Master these reactions and polite openers first—they cover half of everyday interactions. Use "iware" for strangers, "sari" for okay, "parvagilla" for no problem, and "gottilla" when you don't know.` },
+      { id: `s-commute`, kicker: `Start Here · Getting Around`, title: `Auto, Cab & Metro Commute`, calloutTitle: `Bangalore Commute Tips`, callout: `Keep directions short: "right-ge tiri", "left-ge tiri", "nEre hOgi" (go straight), and "illE nillisi" (stop right here). Add "-aa?" at the end of any word to ask a yes/no question ("UPI ideya?", "meter haaktira?").` },
+      { id: `s-food`, kicker: `Start Here · Eating Out`, title: `Food, Coffee & Restaurants`, calloutTitle: `Ordering Like a Local`, callout: `At a restaurant or tiffin centre, "-koDi" means "please give", "kammi maaDi" means "make it less", and "parcel" is universally understood for takeaway. Ask "yenide?" (what is available?) to see what's fresh.` },
+      { id: `s-shopping`, kicker: `Start Here · Markets & Gate`, title: `Shopping, Bargaining & Deliveries`, calloutTitle: `Markets, Vendors & Deliveries`, callout: `"Eshtu?" (how much?) and "swalpa kammi maaDi" (reduce a little) are your market staples. For Swiggy/Zomato/courier deliveries, "gate hattra iDi" or "security-ge koDi" handles 90% of calls.` },
+      { id: `s-office`, kicker: `Start Here · Workplace`, title: `Office, Calls & Colleagues`, calloutTitle: `Respectful Workplace Kannada`, callout: `Always use ನೀವು (neevu) / ಅವರು (avaru) and "-iri" verb endings with colleagues. English nouns (meeting, file, print, leave, WFH) stay separate before Kannada suffixes like "-nalli" or "-ge".` },
+      { id: `s-home`, kicker: `Start Here · Home & Maintenance`, title: `House Help, Cook & Apartment`, calloutTitle: `Talking with Domestic Help & Technicians`, callout: `Use respectful "-i" / "-iri" requests ("banni", "maaDi", "haaki") rather than casual "-u". Learn "kelasa maaDta illa" (not working) and "keTTogide" (spoilt) for quick apartment repairs.` },
+      { id: `s-govt`, kicker: `Start Here · Counters & Paperwork`, title: `Government Office, Bank & Civic`, calloutTitle: `Navigating Counters & Forms`, callout: `Use "-ali?" when asking what you should do ("yaava form fill maaDali?", "yelli sign maaDali?") and "eshtu dina aagutte?" to ask how many days a process takes.` }
+    ];
+
     // === 12 TOPICS COVERING ALL 30 CLASS PDFs ===
     const TOPICS = [
       { id: `pronouns`, kicker: `Foundations · People & Things`, title: `Pronouns & Addressing People`, calloutTitle: `Proximity & Respect Rules`, callout: `Words starting with "ಇ" (i-) point to things/people nearby (यह / This), while "ಅ" (a-) points farther away (वह / That). Always use ನೀವು (neevu) and ಅವರು (avaru) for elders or colleagues, and address strangers politely with ಇವರೇ (iware) or "<Name> aware" (using -yaware after i/ee endings).` },
@@ -1293,7 +1333,7 @@
       { id: `p-ivu`, topic: `pronouns`, subcat: `Objects / Animals`, en: `These (Near, Non-human plural)`, kn: `ಇವು`, hi: `इवू`, ro: `ivu`, note: `Non-human plural nearby (Hindi: ये).` },
       { id: `p-avu`, topic: `pronouns`, subcat: `Objects / Animals`, en: `Those (Far, Non-human plural)`, kn: `ಅವು`, hi: `अवू`, ro: `avu`, note: `Non-human plural far away (Hindi: वे).` },
       { id: `p-tanna`, topic: `pronouns`, subcat: `Possessive / Object`, en: `His / Own; Me (Object); For you`, kn: `ತನ್ನ / ನನ್ನನ್ನು / ನಿನಗೆ`, hi: `तन्ना / नन्नन्नू / निनगे`, ro: `tanna (awana) / nannannu / ninage`, note: `tanna/awana = his; nannannu = me (मुझे); ninage = for you; idu ninnadu = this is yours (यह तुम्हारा है).` },
-      { id: `p-iware`, topic: `pronouns`, subcat: `Addressing People`, en: `Excuse me / Sir or Ma'am (Stranger)`, kn: `ಇವರೇ (ಹೆಸರು + ಅವರೇ)`, hi: `इवरे (नाम + अवरे)`, ro: `iware (<Name> aware)`, note: `Names ending in a/aa keep "aware" separate (Lalit aware); names ending in i/ee add -y- (Raviyavare, Rajnandineeyavare). Both iware and aware are always respectful.` },
+      { id: `p-iware`, topic: `pronouns`, starter: `s-polite`, subcat: `Addressing People`, en: `Excuse me / Sir or Ma'am (Stranger)`, kn: `ಇವರೇ (ಹೆಸರು + ಅವರೇ)`, hi: `इवरे (नाम + अवरे)`, ro: `iware (<Name> aware)`, note: `Names ending in a/aa keep "aware" separate (Lalit aware); names ending in i/ee add -y- (Raviyavare, Rajnandineeyavare). Both iware and aware are always respectful.` },
       { id: `p-putta`, topic: `pronouns`, subcat: `Addressing Kids`, en: `Little one (Addressing kids)`, kn: `ಪುಟ್ಟ / ಪುಟ್ಟಿ`, hi: `पुट्टा / पुट्टी`, ro: `puTTa (all kids) / puTTi (girls)`, note: `Works like Hindi beTa (बेटा) for all kids, and beTi (बेटी) with puTTi for girls.` },
 
       // === TOPIC 2: VERBS & TENSES ===
@@ -1301,7 +1341,7 @@
       { id: `v-pres-cont-naanu`, topic: `verbs`, subcat: `Present Continuous`, en: `I am doing / making`, kn: `ನಾನು ಮಾಡುತ್ತಿದ್ದೇನೆ`, hi: `नानू माडुत्तिद्देने`, ro: `naanu maaDuttiddene`, formal: `naanu maaDuttiddene`, blore: `naanu maaDtiddini / maaDuttiddini`, note: `Hindi: मैं कर रहा/रही हूँ. Also used for "ooTa maaDiddene" (I have eaten).` },
       { id: `v-neevu`, topic: `verbs`, subcat: `Subject Agreement`, en: `You are doing (Respectful)`, kn: `ನೀವು ಮಾಡುತ್ತೀರಿ`, hi: `नीवू माडुत्तीरी`, ro: `neevu maaDuttiri`, formal: `neevu maaDuttiri`, blore: `neevu maaDteeri`, note: `With ನೀವು (neevu), ending changes from -ene to -iri.` },
       { id: `v-avaru-does`, topic: `verbs`, subcat: `Respectful Contraction`, en: `He / She does (Respectful)`, kn: `ಅವರು ಮಾಡುತ್ತಾರೆ`, hi: `अवरू माडुत्तारे`, ro: `avaru maaDuttare`, formal: `avaru maaDuttare`, blore: `avaru maaDttare / avar-maaDttare`, note: `Very common spoken contraction in Bangalore where syllables merge rapidly.` },
-      { id: `v-oota`, topic: `verbs`, subcat: `Everyday Question`, en: `Have you had food? / I have eaten`, kn: `ಊಟ ಮಾಡಿದ್ರಾ? — ಊಟ ಮಾಡಿದ್ದೀನಿ`, hi: `ऊटा माडिद्रा? — ऊटा माडिद्देने`, ro: `ooTa maaDidra? — ooTa maaDiddene`, formal: `(naanu) ooTa maaDiddene`, blore: `ooTa maaDiddini / tintiddini (eating)`, note: `Pronoun "naanu" is implicit in the reply.` },
+      { id: `v-oota`, topic: `verbs`, starter: `s-polite`, subcat: `Everyday Question`, en: `Have you had food? / I have eaten`, kn: `ಊಟ ಮಾಡಿದ್ರಾ? — ಊಟ ಮಾಡಿದ್ದೀನಿ`, hi: `ऊटा माडिद्रा? — ऊटा माडिद्देने`, ro: `ooTa maaDidra? — ooTa maaDiddene`, formal: `(naanu) ooTa maaDiddene`, blore: `ooTa maaDiddini / tintiddini (eating)`, note: `Pronoun "naanu" is implicit in the reply.` },
       { id: `v-have-done`, topic: `verbs`, subcat: `Casual vs. Respectful`, en: `Have you done? (आप/तुम ने किया है क्या?)`, kn: `ನೀನು ಮಾಡಿದ್ದೀಯಾ? / ನೀವು ಮಾಡಿದ್ದೀರಾ?`, hi: `नीनू माडिद्दीया? / नीवू माडिद्दीरा?`, ro: `neenu maaDiddiya? / neevu maaDiddira?`, note: `Casual "neenu maaDiddiya" applies to both male and female.` },
       { id: `v-can-do`, topic: `verbs`, subcat: `Capability`, en: `I can do (मैं कर सकता हूँ)`, kn: `ನಾನು ಮಾಡಬಲ್ಲೆ`, hi: `नानू माडबल्ले`, ro: `naanu maaDaballe`, formal: `naanu maaDaballe`, blore: `naanu maaDteeni`, note: `-aballe expresses capability, though Bangalore speakers often simply use maaDteeni.` },
       { id: `v-please-do`, topic: `verbs`, subcat: `Polite Action`, en: `Please do it (कर दीजिए)`, kn: `ಮಾಡಿಬಿಡಿ`, hi: `माडिबिडी / माड्बिडी`, ro: `maaDibiDi / maaD biDi`, note: `Adding -biDi turns an instruction into a polite "please go ahead and do it".` },
@@ -1448,15 +1488,15 @@
 
       // === TOPIC 10: HOSPITAL, PHARMACY & BANK (FROM PDFs) ===
       { id: `sv-hosp-card`, topic: `services`, subcat: `Hospital Reception`, en: `Have you brought the CHSS card? / I forgot the card`, kn: `CHSS card ತಂದಿದ್ದೀರಾ? ಕೊಡಿ / Card ತರೋದು ಮರೆತುಬಿಟ್ಟೆ, soft copy use ಮಾಡಬಹುದಾ?`, hi: `CHSS card तंदिद्दीरा? कोडी / Card तरोदू मरेतुबिट्टे, soft copy use माडबाहुदा?`, ro: `CHSS card tandiddira? koDi / Card tarOdu maretu-biTTe, soft copy baLasabahuda?`, note: `tOrisi (show, respect) vs tOrisu (casual); use = baLasu; mare = out of sight ("Soorya muLigidanu" = Sun set).` },
-      { id: `sv-hosp-doc`, topic: `services`, subcat: `Hospital Waiting`, en: `Is Doctor there? / When will the doctor come?`, kn: `Doctor ಇದ್ದಾರಾ? (ಇದ್ದಾರೆ / ಇಲ್ಲ) / Doctor ಯಾವಾಗ ಬರ್ತಾರೆ?`, hi: `Doctor इद्दारा? (इद्दारे / इल्ला) / Doctor यावागा बर्तारे?`, ro: `Doctor iddara? (iddare / illa) / Doctor yawaga bartaare?`, note: `"Doctor hattu nimishadalli / hattu nimisha aada me'le' bartare" = in / after 10 minutes.` },
+      { id: `sv-hosp-doc`, topic: `services`, starter: `s-govt`, subcat: `Hospital Waiting`, en: `Is Doctor there? / When will the doctor come?`, kn: `Doctor ಇದ್ದಾರಾ? (ಇದ್ದಾರೆ / ಇಲ್ಲ) / Doctor ಯಾವಾಗ ಬರ್ತಾರೆ?`, hi: `Doctor इद्दारा? (इद्दारे / इल्ला) / Doctor यावागा बर्तारे?`, ro: `Doctor iddara? (iddare / illa) / Doctor yawaga bartaare?`, note: `"Doctor hattu nimishadalli / hattu nimisha aada me'le' bartare" = in / after 10 minutes.` },
       { id: `sv-hosp-wait`, topic: `services`, subcat: `Hospital Queue`, en: `How many patients are waiting / ahead of me?`, kn: `ಎಷ್ಟು ಜನ wait ಮಾಡ್ತಾ ಇದ್ದಾರೆ? / ನನ್ನ ಮುಂಚೆ ಎಷ್ಟು ಜನ ಇದ್ದಾರೆ?`, hi: `एष्टू जना wait माड्ता इद्दारे? / नन्ना मुंचे एष्टू जना इद्दारे?`, ro: `yeshTu jana kayutta (kaIta) iddare? / Nanna munche yeshTu jana iddare?`, note: `Use "jana" or "patients" (rarely rOgI). munche = before (time-sequence); munde = ahead (time or physical space).` },
       { id: `sv-hosp-appt`, topic: `services`, subcat: `Appointments & Reports`, en: `Can I get an appointment next week? / Will report be available tomorrow?`, kn: `ನಂಗೆ ಮುಂದಿನ ವಾರ appointment ಸಿಗುತ್ತಾ? / Report ನಾಳೆ ಸಿಗುತ್ತಾ?`, hi: `नंगे मुंदिना वारा appointment सिगुत्ता? / Report नाळे सिगुत्ता?`, ro: `nange mundina vaara appointment sigutta/sigabahuda? / Report naLe sigutta?`, formal: `siguvudilla (won't be available)`, blore: `sigalla / sigolla`, note: `"nanu ISRO-inda bandiddini, nanna hatra referral letter ide."` },
       { id: `sv-pharm-meds`, topic: `services`, subcat: `Pharmacy`, en: `Doctor gave medicines for 5 days; give me for 3 days`, kn: `Doctor ಐದು ದಿನಕ್ಕೆ ಈ medicines ಕೊಟ್ಟಿದ್ದಾರೆ; ನಂಗೆ ಮೂರು ದಿನಕ್ಕೆ ಕೊಡಿ`, hi: `Doctor ऐदू दिनक्के ई medicines कोट्टिद्दारे; नंगे मूरू दिनक्के कोडी`, ro: `Doctor aIdu dinakke ee medicines/aushadhi koTTiddare; nange mooru dinakke koDi`, note: `"Discount ideya / koDteera?" · "bill-nalli haaki" (put on bill) · "Cover alli haaki-biTTu koDi".` },
       { id: `sv-hosp-fasting`, topic: `services`, subcat: `Lab Tests & Hunger`, en: `Should I be on empty stomach for this test?`, kn: `ಈ test-ಗೆ ನಾನು ಖಾಲಿ ಹೊಟ್ಟೇಲಿ ಇರಬೇಕಾ / ಬರಬೇಕಾ?`, hi: `ई test-गे नानू खाली होट्टेली इरबेका / बरबेका?`, ro: `ee test-ge nanu khali hoTTe-li irabeka / barabeka?`, formal: `hasidukonDu irabeka`, blore: `haskonDu irabeka`, note: `Use "khali hoTTe" (empty stomach) or "hasivu" (hunger), not upavaasa. "nange hasivaagtide" = I'm feeling hungry.` },
       { id: `sv-hosp-sample`, topic: `services`, subcat: `Lab & Pain`, en: `I'll bring sample in an hour / Shoulder pain while exercising`, kn: `ಒಂದು ಗಂಟೆ ಒಳಗೆ sample ತರಬೇಕು / Exercise ಮಾಡುವಾಗ shoulder-ನಲ್ಲಿ pain ಆಯಿತು`, hi: `ओंदू घंटे ओळगे sample तरबेकू / Exercise माडोवागा shoulder-नल्ली pain आइतू`, ro: `Ondu ganTe oLage sample tarabeku / Exercise maaDowaaga shoulder-nalli pain aayitu`, note: `pain = nOwu ("tumba nowu aagta ideya?" = paining a lot?).` },
-      { id: `sv-bank-form`, topic: `services`, subcat: `Bank Counter`, en: `Which form should I fill? / Where should I go?`, kn: `ಯಾವ form fill ಮಾಡಲಿ? / ಎಲ್ಲಿಗೆ ಹೋಗಲಿ?`, hi: `यावा form fill माडली? / एल्लिगे होग्ली?`, ro: `Yaawa form fill maaDali? / yellige hogali?`, note: `Verbs ending in "-ali" ask about your own action (no casual/respect distinction). "left-a?" = add -aa to question.` },
-      { id: `sv-bank-open`, topic: `services`, subcat: `Bank Status`, en: `Is bank open or closed today?`, kn: `ಇವತ್ತು bank ತೆರೆದಿದ್ಯಾ / ಮುಚ್ಚಿದ್ಯಾ?`, hi: `इवत्तू bank तेगेदिद्या / मुच्चिद्या?`, ro: `iwattu bank tegedidya (open) / mucchidya (closed)?`, note: `te're' as verb = open (short te, not Hindi tere); te're' as noun = screen. muchchu = shut.` },
-      { id: `sv-bank-cheque`, topic: `services`, subcat: `Bank Cheque & Waiting`, en: `Where to deposit cheque / get cheque book? How much longer?`, kn: `Cheque ಎಲ್ಲಿ ಕೊಡಬೇಕು? / ಹೊಸ cheque book ಎಲ್ಲಿ ತಗೋಬೇಕು? / ಇನ್ನೂ ಎಷ್ಟು ಹೊತ್ತು?`, hi: `Cheque एल्ली कोडबेकू? / होसा cheque book एल्ली तगोबेकू? / इन्नू एष्टू होत्तू?`, ro: `Check elli koDabeku? / Hosa check book yelli tagobeku? / Innoo yeshTu hottu?`, note: `Stretching "-oo" in "innoo" conveys frustration ("yawagloo ide' kathe'!" = always the same story!).` },
+      { id: `sv-bank-form`, topic: `services`, starter: `s-govt`, subcat: `Bank Counter`, en: `Which form should I fill? / Where should I go?`, kn: `ಯಾವ form fill ಮಾಡಲಿ? / ಎಲ್ಲಿಗೆ ಹೋಗಲಿ?`, hi: `यावा form fill माडली? / एल्लिगे होग्ली?`, ro: `Yaawa form fill maaDali? / yellige hogali?`, note: `Verbs ending in "-ali" ask about your own action (no casual/respect distinction). "left-a?" = add -aa to question.` },
+      { id: `sv-bank-open`, topic: `services`, starter: `s-govt`, subcat: `Bank Status`, en: `Is bank open or closed today?`, kn: `ಇವತ್ತು bank ತೆರೆದಿದ್ಯಾ / ಮುಚ್ಚಿದ್ಯಾ?`, hi: `इवत्तू bank तेगेदिद्या / मुच्चिद्या?`, ro: `iwattu bank tegedidya (open) / mucchidya (closed)?`, note: `te're' as verb = open (short te, not Hindi tere); te're' as noun = screen. muchchu = shut.` },
+      { id: `sv-bank-cheque`, topic: `services`, starter: `s-govt`, subcat: `Bank Cheque & Waiting`, en: `Where to deposit cheque / get cheque book? How much longer?`, kn: `Cheque ಎಲ್ಲಿ ಕೊಡಬೇಕು? / ಹೊಸ cheque book ಎಲ್ಲಿ ತಗೋಬೇಕು? / ಇನ್ನೂ ಎಷ್ಟು ಹೊತ್ತು?`, hi: `Cheque एल्ली कोडबेकू? / होसा cheque book एल्ली तगोबेकू? / इन्नू एष्टू होत्तू?`, ro: `Check elli koDabeku? / Hosa check book yelli tagobeku? / Innoo yeshTu hottu?`, note: `Stretching "-oo" in "innoo" conveys frustration ("yawagloo ide' kathe'!" = always the same story!).` },
 
       // === TOPIC 11: SELF-INTRODUCTION & RELATIONSHIPS (FROM PDFs) ===
       { id: `pe-intro-from`, topic: `people`, subcat: `Self-Introduction (PDF)`, en: `I am from <Place>`, kn: `ನಾನು Bangalore-ಇಂದ ಬಂದಿದ್ದೀನಿ / Bangalore-ನವನು (ನವಳು)`, hi: `नानू Bangalore-इंदा बंदिद्दीनी / Bangalore-नवनू (नवळू)`, ro: `nanu Bangalore inda bandiddini (gender-neutral) OR Bangalorinawanu / Lu`, note: `"-inda bandiddini" is gender-neutral; "-nawanu/Lu" or "-dawanu/Lu" is one word (m/f).` },
@@ -1470,21 +1510,21 @@
       { id: `rel-people`, topic: `people`, subcat: `People & Plurals`, en: `Boy / Girl · Man / Woman · People`, kn: `ಹುಡುಗ / ಹುಡುಗಿ · ಗಂಡಸು / ಹೆಂಗಸು · ಜನ → ಜನರು`, hi: `हुडुगा / हुडुगी · गंडसू / हेंगसू · जना → जनरू`, ro: `huDuga / huDugi · ganDasu / hengasu · jana → janaru`, formal: `Girls plural: huDugiyaru`, blore: `Girls plural: huDugeeru`, note: `Boys = huDugaru; Men = ganDasaru; Women = hengasaru; Two sons/daughters = ibbaru ganDu/heNNu makkaLu.` },
 
       // === TOPIC 12: DIALOGUES, OFFICE & IDIOMS ===
-      { id: `s-office-print`, topic: `dialogues`, subcat: `Office & Draughting`, en: `I need three copies of colour print by tomorrow`, kn: `ನಂಗೆ ಮೂರು colour print copy-ಗಳು ನಾಳೆ ಒಳಗೆ / ಅಷ್ಟೊತ್ತಿಗೆ ಬೇಕು`, hi: `नंगे मूरू colour print copy-गळू नाळे ओळगे / अष्टोत्तिगे बेकू`, ro: `Nange mooru colour print copy-gaLu naaLe oLage / ashTottige beku`, note: `naaLe oLage beku = within tomorrow; naaLe ashTottige beku = by tomorrow; naaLe(-ge) beku = want tomorrow.` },
-      { id: `s-cab-hq`, topic: `dialogues`, subcat: `Cab & Commute`, en: `I need to reach HQ by 9:30 for a meeting`, kn: `(ನಾನು) (ಬೆಳಗ್ಗೆ) 9:30 meeting-ಗೆ HQ reach ಆಗಬೇಕು`, hi: `(नानू) (बेळग्गे) 9:30 meeting-गे HQ reach आगबेकू`, ro: `(naanu) (beLagge) 9:30 meeting-ge HQ reach aagabeku` },
-      { id: `s-canteen-tiffin`, topic: `dialogues`, subcat: `Canteen`, en: `What is there for tiffin today?`, kn: `ಇವತ್ತು tiffin-ಗೆ / tiffin-ನಲ್ಲಿ ಏನಿದೆ?`, hi: `इवत्तू tiffin-गे / tiffin-नल्ली ऐनिदे?`, ro: `Iwattu tiffin-ge / tiffin-nalli yenide?`, note: `yenide = yenu (what) + ide (is).` },
-      { id: `s-canteen-spoon`, topic: `dialogues`, subcat: `Canteen`, en: `Excuse me, spoon is not there`, kn: `ಇವರೇ, spoon ಇಲ್ಲ`, hi: `इवरे, spoon इल्ला`, ro: `iware, spoon illa`, note: `Use "iware" to politely catch the attention of canteen or counter staff.` },
-      { id: `s-canteen-meeting`, topic: `dialogues`, subcat: `Phone / Call`, en: `I am Ramesh from Systems. I am in a meeting.`, kn: `ನಾನು ರಮೇಶ್, Systems-ಇಂದ. ನಾನು meeting-ನಲ್ಲಿ ಇದ್ದೀನಿ`, hi: `नानू रमेश, Systems-इंदा. नानू meeting-नल्ली इद्दीनी`, ro: `Nanu Ramesh, Systems-inda. naanu meeting-nalli iddini`, note: `Swap in your own name and group/division.` },
-      { id: `s-kept-where`, topic: `dialogues`, subcat: `Office / Canteen`, en: `Where have you got it kept? (कहाँ रखवाया?)`, kn: `ಅದನ್ನು ಎಲ್ಲಿ ಇಡಿಸಿದ್ದೀರಾ?`, hi: `अदन्नू एल्ली इडिसिद्दीरा?`, ro: `adannu yelli iDisiddira?`, note: `iDisu = get kept / रखवाओ.` },
-      { id: `s-veg-tender`, topic: `dialogues`, subcat: `Vegetable Shop`, en: `Are the beans tender? — Yes, tender / No, hardened`, kn: `ಹುರುಳಿಕಾಯಿ ಎಳೆದಾಗಿದೆಯಾ? — ಹೌದು, ಎಳೆದಾಗಿದೆ / ಇಲ್ಲ, ಇದು ಬಲಿತಿದೆ`, hi: `हुरुळी काइ एळेदागिदेया? — हौदू, एळेदागिदे / इल्ला, इदू बलितिदे`, ro: `huruLi kaayi eLedaagideya? — howdu, eLedaagide / illa, idu balitide` },
+      { id: `s-office-print`, topic: `dialogues`, starter: `s-office`, subcat: `Office & Draughting`, en: `I need three copies of colour print by tomorrow`, kn: `ನಂಗೆ ಮೂರು colour print copy-ಗಳು ನಾಳೆ ಒಳಗೆ / ಅಷ್ಟೊತ್ತಿಗೆ ಬೇಕು`, hi: `नंगे मूरू colour print copy-गळू नाळे ओळगे / अष्टोत्तिगे बेकू`, ro: `Nange mooru colour print copy-gaLu naaLe oLage / ashTottige beku`, note: `naaLe oLage beku = within tomorrow; naaLe ashTottige beku = by tomorrow; naaLe(-ge) beku = want tomorrow.` },
+      { id: `s-cab-hq`, topic: `dialogues`, starter: `s-commute`, subcat: `Cab & Commute`, en: `I need to reach HQ by 9:30 for a meeting`, kn: `(ನಾನು) (ಬೆಳಗ್ಗೆ) 9:30 meeting-ಗೆ HQ reach ಆಗಬೇಕು`, hi: `(नानू) (बेळग्गे) 9:30 meeting-गे HQ reach आगबेकू`, ro: `(naanu) (beLagge) 9:30 meeting-ge HQ reach aagabeku` },
+      { id: `s-canteen-tiffin`, topic: `dialogues`, starter: `s-food`, subcat: `Canteen`, en: `What is there for tiffin today?`, kn: `ಇವತ್ತು tiffin-ಗೆ / tiffin-ನಲ್ಲಿ ಏನಿದೆ?`, hi: `इवत्तू tiffin-गे / tiffin-नल्ली ऐनिदे?`, ro: `Iwattu tiffin-ge / tiffin-nalli yenide?`, note: `yenide = yenu (what) + ide (is).` },
+      { id: `s-canteen-spoon`, topic: `dialogues`, starter: `s-food`, subcat: `Canteen`, en: `Excuse me, spoon is not there`, kn: `ಇವರೇ, spoon ಇಲ್ಲ`, hi: `इवरे, spoon इल्ला`, ro: `iware, spoon illa`, note: `Use "iware" to politely catch the attention of canteen or counter staff.` },
+      { id: `s-canteen-meeting`, topic: `dialogues`, starter: `s-office`, subcat: `Phone / Call`, en: `I am Ramesh from Systems. I am in a meeting.`, kn: `ನಾನು ರಮೇಶ್, Systems-ಇಂದ. ನಾನು meeting-ನಲ್ಲಿ ಇದ್ದೀನಿ`, hi: `नानू रमेश, Systems-इंदा. नानू meeting-नल्ली इद्दीनी`, ro: `Nanu Ramesh, Systems-inda. naanu meeting-nalli iddini`, note: `Swap in your own name and group/division.` },
+      { id: `s-kept-where`, topic: `dialogues`, starter: `s-office`, subcat: `Office / Canteen`, en: `Where have you got it kept? (कहाँ रखवाया?)`, kn: `ಅದನ್ನು ಎಲ್ಲಿ ಇಡಿಸಿದ್ದೀರಾ?`, hi: `अदन्नू एल्ली इडिसिद्दीरा?`, ro: `adannu yelli iDisiddira?`, note: `iDisu = get kept / रखवाओ.` },
+      { id: `s-veg-tender`, topic: `dialogues`, starter: `s-shopping`, subcat: `Vegetable Shop`, en: `Are the beans tender? — Yes, tender / No, hardened`, kn: `ಹುರುಳಿಕಾಯಿ ಎಳೆದಾಗಿದೆಯಾ? — ಹೌದು, ಎಳೆದಾಗಿದೆ / ಇಲ್ಲ, ಇದು ಬಲಿತಿದೆ`, hi: `हुरुळी काइ एळेदागिदेया? — हौदू, एळेदागिदे / इल्ला, इदू बलितिदे`, ro: `huruLi kaayi eLedaagideya? — howdu, eLedaagide / illa, idu balitide` },
       { id: `s-kids-school`, topic: `dialogues`, subcat: `School Kids`, en: `How was school today, little one?`, kn: `ಇವತ್ತು school ಹೇಗಿತ್ತು, ಪುಟ್ಟ / ಪುಟ್ಟಿ?`, hi: `इवत्तू school हेगित्तू, पुट्टा / पुट्टी?`, ro: `Iwattu school hegittu, puTTa / puTTi?`, note: `puTTa for boys & girls; puTTi specifically for girls.` },
       { id: `s-kids-sports`, topic: `dialogues`, subcat: `School Kids`, en: `Are you part of any event in sports day?`, kn: `ನೀನು sports day-ನಲ್ಲಿ ಯಾವುದಾದ್ರೂ event-ಅಲ್ಲಿ ಇದ್ದೀಯಾ?`, hi: `नीनू sports day-नल्ली यावुदाद्रू event-अल्ली इद्दीया?`, ro: `neenu sports day-nalli yaawudadru event-alli iddiya?`, note: `haaDu = song; aaTa = games/play.` },
       { id: `s-kids-dosa`, topic: `dialogues`, subcat: `School Kids`, en: `Shall I make Dosa for you tomorrow morning?`, kn: `ನಾಳೆ ಬೆಳಗ್ಗೆ ನಿನಗೆ (ನಾನು) ದೋಸೆ ಮಾಡ್ಲಾ?`, hi: `नाळे बेळग्गे निनगे (नानू) दोसे माड्ला?`, ro: `naaLe beLagge ninage (nanu) dose maaDala?`, formal: `dosa (anglicised)`, blore: `dosey (ದೋಸೆ / दोसे)`, note: `maaDala refers to self (naanu is implicit).` },
-      { id: `s-dry-clothes`, topic: `dialogues`, subcat: `Home`, en: `Put the clothes out to dry`, kn: `ಬಟ್ಟೆಯನ್ನು ಒಣಗೋಕೆ ಹಾಕು / ಹಾಕಿ`, hi: `बट्टेयन्नू ओणगोके हाकू / हाकी`, ro: `baTTe(yannu) oNagOke haaku / haaki`, note: `haaku = casual; haaki = respectful.` },
+      { id: `s-dry-clothes`, topic: `dialogues`, starter: `s-home`, subcat: `Home`, en: `Put the clothes out to dry`, kn: `ಬಟ್ಟೆಯನ್ನು ಒಣಗೋಕೆ ಹಾಕು / ಹಾಕಿ`, hi: `बट्टेयन्नू ओणगोके हाकू / हाकी`, ro: `baTTe(yannu) oNagOke haaku / haaki`, note: `haaku = casual; haaki = respectful.` },
       { id: `s-distinctions`, topic: `dialogues`, subcat: `Sound-Alikes`, en: `Sour vs. Worm vs. Insect · Tamarind · Intelligent`, kn: `ಹುಳಿ / ಹುಳ / ಕೀಟ · ಹುಣಸೆ ಹಣ್ಣು · ಬುದ್ಧಿವಂತ`, hi: `हुळी / हुळा / कीटा · हुणसे हण्णू · बुद्धिवंता`, ro: `huLi (sour) / huLa (worm) / keeTa (insect) · huNase haNNu · buddhivanta`, note: `avanu buddhivanta huDuga (intelligent boy); avaLu buddhivanta huDugi (intelligent girl).` },
       { id: `s-badalu`, topic: `dialogues`, subcat: `Everyday Idioms (PDF)`, en: `Instead of chapati I want dosa / Eat this or else...`, kn: `ಚಪಾತಿ ಬದಲು ನಂಗೆ ದೋಸೆ ಬೇಕು / ಇದನ್ನು ತಿನ್ನು, ಇಲ್ಲ ಅಂದರೆ ಅದನ್ನು ತಿನ್ನು`, hi: `चपाती बदलू नंगे दोसे बेकू / इदन्ना तिन्नू, इल्ला अंदरे अदन्ना तिन्नू`, ro: `chapati badalu nange dose' beku / idanna tinnu, illa andare adanna tinnu`, note: `badalu = instead of; illa andare = otherwise (नहीं तो). "ninge vade' beka?" = want beatings? (beeLu = fall: biddaru/bidde').` },
-      { id: `s-ac-repair`, topic: `dialogues`, subcat: `Home & Office Repair (PDF)`, en: `AC is not working / spoilt · Send electrician ASAP`, kn: `ಈ room-ನಲ್ಲಿ AC ಕೆಲಸ ಮಾಡ್ತಾ ಇಲ್ಲ (ಕೆಟ್ಟೋಗಿದೆ) · ಆದಷ್ಟು ಬೇಗ electrician ಕಳಿಸಿ`, hi: `ई room-नल्ली AC केलसा माड्ता इल्ला (केट्टोगिदे) · आदष्टु बेगा electrician कळिसी`, ro: `Ee room-nalli AC kelasa maaDta illa (keTTogide) · aadashTu bega kaLisi`, note: `"eshTu bega aagutto ashTu bega banni" = come as soon as possible. "Change maaDi / badalaayisi-biDi" = please change it.` },
-      { id: `s-kitchen-milk`, topic: `dialogues`, subcat: `Kitchen & Cooking (PDF)`, en: `Milk/Rice is spoiled · Milk split · Did you cook?`, kn: `ಹಾಲು/ಅನ್ನ ಕೆಟ್ಟು ಹೋಗಿದೆ · ಹಾಲು ಒಡೆದಿದೆ · ಅಡುಗೆ ಮಾಡಿದ್ರಾ?`, hi: `हालू/अन्ना केट्टु होगिदे · हालू ओडेदिदे · अडुगे माडद्रा?`, ro: `haalu/anna keTTu hOgide · haalu oDe'dide' · aDuge maaDadra?`, note: `anna = cooked rice, akki = raw rice grains; aDuge' mane = kitchen; ee dinagaLalli = nowadays.` },
+      { id: `s-ac-repair`, topic: `dialogues`, starter: `s-home`, subcat: `Home & Office Repair (PDF)`, en: `AC is not working / spoilt · Send electrician ASAP`, kn: `ಈ room-ನಲ್ಲಿ AC ಕೆಲಸ ಮಾಡ್ತಾ ಇಲ್ಲ (ಕೆಟ್ಟೋಗಿದೆ) · ಆದಷ್ಟು ಬೇಗ electrician ಕಳಿಸಿ`, hi: `ई room-नल्ली AC केलसा माड्ता इल्ला (केट्टोगिदे) · आदष्टु बेगा electrician कळिसी`, ro: `Ee room-nalli AC kelasa maaDta illa (keTTogide) · aadashTu bega kaLisi`, note: `"eshTu bega aagutto ashTu bega banni" = come as soon as possible. "Change maaDi / badalaayisi-biDi" = please change it.` },
+      { id: `s-kitchen-milk`, topic: `dialogues`, starter: `s-home`, subcat: `Kitchen & Cooking (PDF)`, en: `Milk/Rice is spoiled · Milk split · Did you cook?`, kn: `ಹಾಲು/ಅನ್ನ ಕೆಟ್ಟು ಹೋಗಿದೆ · ಹಾಲು ಒಡೆದಿದೆ · ಅಡುಗೆ ಮಾಡಿದ್ರಾ?`, hi: `हालू/अन्ना केट्टु होगिदे · हालू ओडेदिदे · अडुगे माडद्रा?`, ro: `haalu/anna keTTu hOgide · haalu oDe'dide' · aDuge maaDadra?`, note: `anna = cooked rice, akki = raw rice grains; aDuge' mane = kitchen; ee dinagaLalli = nowadays.` },
       { id: `s-daari-male`, topic: `dialogues`, subcat: `Routes & Sound-Alikes (PDF)`, en: `Route / Path · Hill (malé) vs. Rain (maLe)`, kn: `ಪಾರ್ಕ್‌ಗೆ ದಾರಿ (ಹಾದಿ) · ಮಲೆನಾಡು (ಮಲೆ = ಬೆಟ್ಟ) vs ಮಳೆ`, hi: `park-गे दारी (हादी) · मलेनाडू (मले = पहाड़) vs मळे (बारिश)`, ro: `park-ge' daari (haadi = path) · MalénaaDu (malé = hill) vs maLe (rain)`, note: `malé also appears in Sabarimalai & Tirumala.` },
 
       // === ADDITIONAL PDF EXAMPLES (PDFs 1–12) ===
@@ -1810,7 +1850,7 @@
       { id: `pe-bought-simple`, topic: `people`, subcat: `Shopping / Buying (PDF)`, en: `I bought ___`, kn: `ನಾನು ___ (ಅನ್ನು) ಕೊಂಡೆ`, hi: `नानू ___ (अन्नू) कोंडे`, ro: `naanu ___ (annu) konDe` },
 
       // PDF 29 & 30: Conditional Sentences
-      { id: `s-bus-came`, topic: `dialogues`, subcat: `Cab & Commute`, en: `See if bus came`, kn: `ಬಸ್ ಬಂತಾ ನೋಡು / ಬಸ್ ಬಂತಾ ನೋಡಿ`, hi: `बस बंता नोडू / बस बंता नोडी`, ro: `bus banta noDu (casual) / bus banta noDi (respectful)` },
+      { id: `s-bus-came`, topic: `dialogues`, starter: `s-commute`, subcat: `Cab & Commute`, en: `See if bus came`, kn: `ಬಸ್ ಬಂತಾ ನೋಡು / ಬಸ್ ಬಂತಾ ನೋಡಿ`, hi: `बस बंता नोडू / बस बंता नोडी`, ro: `bus banta noDu (casual) / bus banta noDi (respectful)` },
       { id: `v-chief-guest`, topic: `verbs`, subcat: `Causative (-isu)`, en: `Let us get Chief Guest give away the award`, kn: `Chief Guest ಇಂದ award ಕೊಡಿಸೋಣ / Chief Guest ಕೈಲಿ award ಕೊಡಿಸೋಣ`, hi: `Chief Guest इंदा award कोडिसोणा / Chief Guest कैली award कोडिसोणा`, ro: `Chief Guest inda award koDisoNa / Chief Guest kaIli award koDisoNa`, note: `kaIli ← kayalli = by hand.` },
       { id: `c-not-studying`, topic: `conditionals`, subcat: `Continuous Negative`, en: `If he is not studying, ask him to come`, kn: `ಅವನು ಓದುತ್ತಾ ಇಲ್ಲದೆ ಇದ್ದರೆ ಬರೋಕೆ ಹೇಳು / ಅವನು ಓದುತ್ತಾ ಇಲ್ಲ ಅಂದರೆ ಬರೋಕೆ ಹೇಳು`, hi: `अवनू ओदुत्ता इल्लदे इद्दरे बरोके हेळू / अवनू ओदुत्ता इल्ला अंदरे बरोके हेळू`, ro: `avanu o'dutta illade' iddare baro'ke he'Lu / avanu o'dutta illa andre baro'ke he'Lu` },
       { id: `c-had-given-book`, topic: `conditionals`, subcat: `Unfulfilled Past`, en: `If you had given me the book, I would have read it`, kn: `ನೀನು book / ಪುಸ್ತಕ ಕೊಟ್ಟಿದಿದ್ದರೆ ನಾನು ಓದಿರುತ್ತಿದ್ದೆ`, hi: `नीनू book / पुस्तका कोट्टिदिद्दरे नानू ओदिरुत्तिद्दे`, ro: `ninu book/pustaka koTTididdare' nanu o'diruttide` },
@@ -1820,7 +1860,65 @@
       { id: `pe-intelligent`, topic: `people`, subcat: `Descriptions`, en: `He is an intelligent boy / She is an intelligent girl`, kn: `ಅವನು buddhivanta ಹುಡುಗ / ಅವಳು buddhivanta ಹುಡುಗಿ`, hi: `अवनू buddhivanta हुडुगा / अवळू buddhivanta हुडुगी`, ro: `avanu buddhivanta huDuga / avaLu buddhivanta huDugi`, note: `Intelligent male = buddhivanta; intelligent female = buddhivantaLu.` },
       { id: `c-result-today`, topic: `conditionals`, subcat: `Possibility (-roo ... bahudu)`, en: `The result may come today`, kn: `result ಇವತ್ತು ಬಂದರೂ ಬರಬಹುದು`, hi: `result इवत्तू बंदरू बरबहुदू`, ro: `result ivattu bandaroo barabahudu` },
       { id: `c-watched-film`, topic: `conditionals`, subcat: `Possibility (-roo ... bahudu)`, en: `They may have watched the film last evening`, kn: `ಅವರು ನೆನ್ನೆ ಸಾಯಂಕಾಲ film ನೋಡಿದ್ರೂ ನೋಡಿರಬಹುದು`, hi: `अवरू नेन्ने सायंकाला film नोडिद्रू नोडिरबहुदू`, ro: `awaru nenne sayankaala film nOdidroo nOdirabahudu` },
-      { id: `c-actually-said`, topic: `conditionals`, subcat: `Possibility (-roo ... bahudu)`, en: `Oh that person! He may have actually said it that way`, kn: `ಹೋ ಅವರಾ! ಅವರು ನಿಜವಾಗ್ಲೂ ಹಾಗೆ ಹೇಳಿದ್ರೂ ಹೇಳಿರಬಹುದು`, hi: `हो अवरा! अवरू निजवाग्लू हागे हेळिद्रू हेळिरबहुदू`, ro: `hO, awara! awaru nijawaglu haage heLidroo heLirabahudu`, note: `nija = real; nijawaglu = really; haage = that way.` }
+      { id: `c-actually-said`, topic: `conditionals`, subcat: `Possibility (-roo ... bahudu)`, en: `Oh that person! He may have actually said it that way`, kn: `ಹೋ ಅವರಾ! ಅವರು ನಿಜವಾಗ್ಲೂ ಹಾಗೆ ಹೇಳಿದ್ರೂ ಹೇಳಿರಬಹುದು`, hi: `हो अवरा! अवरू निजवाग्लू हागे हेळिद्रू हेळिरबहुदू`, ro: `hO, awara! awaru nijawaglu haage heLidroo heLirabahudu`, note: `nija = real; nijawaglu = really; haage = that way.` },
+
+      // === START HERE: HIGH-FREQUENCY DAILY SCENARIOS ===
+      // 1. Polite People Basics & Everyday Glue
+      { id: `st-sari-parvagilla`, topic: `dialogues`, starter: `s-polite`, subcat: `Everyday Glue`, en: `Okay / No problem / It's alright`, kn: `ಸರಿ / ಪರವಾಗಿಲ್ಲ`, hi: `सरी / परवागिल्ला`, ro: `sari / parvaagilla`, note: `parvaagilla = "no worries / it's fine" (जैसे कोई बात नहीं).` },
+      { id: `st-gottilla`, topic: `dialogues`, starter: `s-polite`, subcat: `Everyday Glue`, en: `I know / I don't know`, kn: `ಗೊತ್ತಿದೆ / ಗೊತ್ತಿಲ್ಲ`, hi: `गोत्तिदे / गोत्तिल्ला`, ro: `gottide / gottilla`, note: `Ask someone: "nimage gottaa?" (Do you know?).` },
+      { id: `st-houda`, topic: `dialogues`, starter: `s-polite`, subcat: `Everyday Glue`, en: `Yes / No / Really? (Is that so?)`, kn: `ಹೌದು / ಅಲ್ಲ / ಹೌದಾ?`, hi: `हौदू / अल्ला / हौदा?`, ro: `howdu / alla / howdaa?`, note: `Use howdaa? to react naturally in conversation ("सच में?").` },
+      { id: `st-kannada-swalpa`, topic: `dialogues`, starter: `s-polite`, subcat: `Polite Openers`, en: `I know a little Kannada · Please speak slowly`, kn: `ನಂಗೆ ಕನ್ನಡ ಸ್ವಲ್ಪ ಬರುತ್ತೆ · ಸ್ವಲ್ಪ ನಿಧಾನವಾಗಿ ಮಾತಾಡಿ`, hi: `नंगे कन्नडा स्वल्पा बरुत्ते · स्वल्पा निधानवागी माताडी`, ro: `nange kannaDa swalpa barutte · swalpa nidhaanavaagi maataaDi`, note: `"kannaDa kalita iddini" = I am learning Kannada.` },
+      { id: `st-artha-aayta`, topic: `dialogues`, starter: `s-polite`, subcat: `Polite Openers`, en: `Did you understand? — Yes / Didn't understand`, kn: `ಅರ್ಥ ಆಯ್ತಾ? — ಅರ್ಥ ಆಯ್ತು / ಅರ್ಥ ಆಗ್ಲಿಲ್ಲ`, hi: `अर्था आइता? — अर्था आइतू / अर्था आग्लिल्ला`, ro: `artha aaytaa? — artha aaytu / artha aaglilla`, note: `Also useful: "innond sala heLi" = please say it one more time.` },
+      { id: `st-namaskara-dhanyavada`, topic: `dialogues`, starter: `s-polite`, subcat: `Greetings`, en: `Hello / Thank you / Sorry (Excuse me)`, kn: `ನಮಸ್ಕಾರ / ಧನ್ಯವಾದಗಳು / ಕ್ಷಮಿಸಿ`, hi: `नमस्कारा / धन्यवादागळू / क्षमिसी`, ro: `namaskaara / dhanyavaadagaLu / kshamisi`, note: `In casual Bangalore speech, "thanks" and "sorry" are also commonly used alongside namaskaara.` },
+      { id: `st-hegiddira`, topic: `dialogues`, starter: `s-polite`, subcat: `Greetings`, en: `How are you? — I am fine`, kn: `ಹೇಗಿದ್ದೀರಾ? — ಚೆನ್ನಾಗಿದ್ದೀನಿ`, hi: `हेगिद्दीरा? — चेन्नागिद्दीनी`, ro: `hegiddira? — chennaagiddini`, note: `Casual: "hegiddiya?" — "chennaagiddini".` },
+      { id: `st-adjust-maadi`, topic: `dialogues`, starter: `s-polite`, subcat: `Everyday Glue`, en: `Please adjust a little / Wait a minute`, kn: `ಸ್ವಲ್ಪ adjust ಮಾಡಿ / ಒಂದು ನಿಮಿಷ ಇರಿ`, hi: `स्वल्पा adjust माडी / ओंदू निमिषा इरी`, ro: `swalpa adjust maaDi / ondu nimisha iri`, note: `"swalpa pakka sari" = please move aside a little.` },
+      { id: `st-beda-beku`, topic: `dialogues`, starter: `s-polite`, subcat: `Everyday Glue`, en: `I want / I don't want (Respectful)`, kn: `ಬೇಕು / ಬೇಡ (ಬೇಡಿ)`, hi: `बेकू / बेडा (बेडी)`, ro: `beku / bēDa (bēDi)`, note: `"nanage beku" = I want; "nanage bēDa" = I don't want. Say "bēDi" when asking someone else not to do something.` },
+
+      // 2. Auto, Cab & Metro Commute
+      { id: `st-auto-hogtira`, topic: `dialogues`, starter: `s-commute`, subcat: `Auto & Cab`, en: `Will you come to Indiranagar? / Put the meter`, kn: `ಇಂದಿರಾನಗರಕ್ಕೆ ಬರ್ತೀರಾ? / Meter ಹಾಕಿ`, hi: `इंदिरानगरक्के बर्तीरा? / Meter हाकी`, ro: `Indiranagar-ge barteera? / Meter haaki`, note: `Kannada uses "barteera?" (will you come?) rather than "will you go?" when asking a driver.` },
+      { id: `st-auto-stop`, topic: `dialogues`, starter: `s-commute`, subcat: `Directions`, en: `Stop right here / Stop ahead near the signal`, kn: `ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ / ಮುಂದೆ signal ಹತ್ರ ನಿಲ್ಲಿಸಿ`, hi: `इल्ले निल्लिसी / मुंदे signal हत्रा निल्लिसी`, ro: `illE nillisi / munde signal hatra nillisi`, note: `illE = right here; munde = ahead; hatra = near.` },
+      { id: `st-auto-turns`, topic: `dialogues`, starter: `s-commute`, subcat: `Directions`, en: `Go straight / Turn right / Turn left / Take U-turn`, kn: `ನೇರವಾಗಿ ಹೋಗಿ / Right-ಗೆ ತಿರುಗಿ / Left-ಗೆ ತಿರುಗಿ / U-turn ತಗೊಳ್ಳಿ`, hi: `नेरवागी होगी / Right-गे तिरुगी / Left-गे तिरुगी / U-turn तगोळ्ळी`, ro: `nEravaagi hOgi / right-ge tirugi / left-ge tirugi / U-turn tagoLLi`, blore: `sīdaa hOgi / right-ge tiri / left-ge tiri`, note: `Many Bangalore drivers also understand "sīdaa" (straight).` },
+      { id: `st-auto-reached`, topic: `dialogues`, starter: `s-commute`, subcat: `Auto & Cab`, en: `Where have you reached? / I am at the main gate`, kn: `ಎಲ್ಲಿ ಬಂದಿದ್ದೀರಾ? / ನಾನು main gate ಹತ್ರ ಇದ್ದೀನಿ`, hi: `एल्ली बंदिद्दीरा? / नानू main gate हत्रा इद्दीनी`, ro: `yelli bandiddira? / naanu main gate hatra iddini`, note: `Essential for cab/auto pickup phone calls.` },
+      { id: `st-auto-upi`, topic: `dialogues`, starter: `s-commute`, subcat: `Payment`, en: `Do you have UPI / GPay? / I have sent it, check`, kn: `UPI / GPay ಇದೆಯಾ? / ಕಳಿಸಿದ್ದೀನಿ, ನೋಡಿ`, hi: `UPI / GPay इदेया? / कळिसिद्दीनी, नोडी`, ro: `UPI / GPay ideya? / kaLisiddini, nODi`, note: `"QR code tOrisi" = please show the QR code.` },
+      { id: `st-auto-traffic`, topic: `dialogues`, starter: `s-commute`, subcat: `Traffic & Metro`, en: `Traffic is heavy / How many minutes to reach?`, kn: `Traffic ತುಂಬಾ ಇದೆ / Reach ಆಗೋಕೆ ಇನ್ನೂ ಎಷ್ಟು ನಿಮಿಷ ಆಗುತ್ತೆ?`, hi: `Traffic तुंबा इदे / Reach आगोके इन्नू एष्टू निमिषा आगुत्ते?`, ro: `Traffic tumba ide / reach aagOke innoo yeshTu nimisha aagutte?`, note: `tumba = very / a lot; innoo = still / more.` },
+      { id: `st-metro-where`, topic: `dialogues`, starter: `s-commute`, subcat: `Metro & Bus`, en: `Where is the Metro station? / Does this bus go to Majestic?`, kn: `Metro station ಎಲ್ಲಿದೆ? / ಈ ಬಸ್ ಮೆಜೆಸ್ಟಿಕ್‌ಗೆ ಹೋಗುತ್ತಾ?`, hi: `Metro station एल्लिदे? / ई बस मेजेस्टिक-गे होगुत्ता?`, ro: `Metro station yellide? / Ee bus Majestic-ge hOguttaa?`, note: `Add "-ge" to any destination name + "hOguttaa?" to check a bus route.` },
+
+      // 3. Food, Coffee & Darshini
+      { id: `st-food-menu`, topic: `dialogues`, starter: `s-food`, subcat: `Ordering`, en: `Give one masala dosa & one coffee`, kn: `ಒಂದು ಮಸಾಲೆ ದೋಸೆ, ಒಂದು ಕಾಫಿ ಕೊಡಿ`, hi: `ओंदू मसाले दोसे, ओंदू कॉफी कोडी`, ro: `ondu masaale dOse, ondu coffee koDi`, note: `"koDi" = please give (respectful).` },
+      { id: `st-food-spice`, topic: `dialogues`, starter: `s-food`, subcat: `Preferences`, en: `Make it less spicy / No sugar / Less oil`, kn: `ಖಾರ ಕಮ್ಮಿ ಮಾಡಿ / ಸಕ್ಕರೆ ಬೇಡ / ಎಣ್ಣೆ ಕಮ್ಮಿ ಹಾಕಿ`, hi: `खारा कम्मी माडी / सक्करे बेडा / एण्णे कम्मी हाकी`, ro: `khaara kammi maaDi / sakkare bēDa / eNNe kammi haaki`, note: `khaara = spicy; sihi = sweet; uppu = salt.` },
+      { id: `st-food-parcel`, topic: `dialogues`, starter: `s-food`, subcat: `Ordering`, en: `Eat here or parcel? — Parcel please`, kn: `ಇಲ್ಲೇ ತಿಂತೀರಾ, parcel-ಆ? — Parcel ಕೊಡಿ`, hi: `इल्ले तिंतीरा, parcel-आ? — Parcel कोडी`, ro: `illE tinteera, parcel-aa? — Parcel koDi`, note: `tinteera = will you eat?` },
+      { id: `st-food-water`, topic: `dialogues`, starter: `s-food`, subcat: `Table Requests`, en: `Please give hot water / drinking water`, kn: `ಬಿಸಿ ನೀರು ಕೊಡಿ / ಕುಡಿಯೋಕೆ ನೀರು ಕೊಡಿ`, hi: `बिसी नीरू कोडी / कुडियोके नीरू कोडी`, ro: `bisi neeru koDi / kuDiyOke neeru koDi`, note: `taNNage neeru = cold water.` },
+      { id: `st-food-tasty`, topic: `dialogues`, starter: `s-food`, subcat: `Compliments & Bill`, en: `Food is very tasty / How much is the bill?`, kn: `ಊಟ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ / Bill ಎಷ್ಟಾಯಿತು?`, hi: `ऊटा तुंबा चेन्नागिदे / Bill एष्टायितू?`, ro: `ooTa tumba chennaagide / bill yeshTaayitu?`, note: `"ruchiyaagide" also means delicious.` },
+      { id: `st-food-veg`, topic: `dialogues`, starter: `s-food`, subcat: `Preferences`, en: `I am vegetarian / Without onion and garlic`, kn: `ನಾನು vegetarian (ಶಾಕಾಹಾರಿ) / ಈರುಳ್ಳಿ ಬೆಳ್ಳುಳ್ಳಿ ಇಲ್ಲದೆ ಮಾಡಿ`, hi: `नानू vegetarian / ईरुळ्ळी बेळ्ळुळ्ळी इल्लदे माडी`, ro: `naanu vegetarian / eeruLLi beLLuLLi illade maaDi`, note: `illade = without.` },
+
+      // 4. Shopping, Bargaining & Deliveries
+      { id: `st-shop-eshtu`, topic: `dialogues`, starter: `s-shopping`, subcat: `Pricing`, en: `How much is this? / How much per kg?`, kn: `ಇದು ಎಷ್ಟು? / ಒಂದು kg ಎಷ್ಟು?`, hi: `इदू एष्टू? / ओंदू kg एष्टू?`, ro: `idu yeshTu? / ondu kg yeshTu?`, note: `"yeshTu aayitu?" = what is the total?` },
+      { id: `st-shop-bargain`, topic: `dialogues`, starter: `s-shopping`, subcat: `Bargaining`, en: `That's too expensive — Please reduce a little`, kn: `ತುಂಬಾ ಜಾಸ್ತಿ ಆಯಿತು — ಸ್ವಲ್ಪ ಕಮ್ಮಿ ಮಾಡಿ`, hi: `तुंबा जास्ती आयितू — स्वल्पा कम्मी माडी`, ro: `tumba jaasti aayitu — swalpa kammi maaDi`, note: `jaasti = too much; kammi = less.` },
+      { id: `st-shop-change`, topic: `dialogues`, starter: `s-shopping`, subcat: `Payment`, en: `Do you have change? / I don't have change`, kn: `ಚಿಲ್ಲರೆ ಇದೆಯಾ? / ನನ್ನ ಹತ್ರ ಚಿಲ್ಲರೆ ಇಲ್ಲ`, hi: `चिल्लरे इदेया? / नन्ना हत्रा चिल्लरे इल्ला`, ro: `chillare ideya? / nanna hatra chillare illa`, note: `chillare = loose change.` },
+      { id: `st-shop-fresh`, topic: `dialogues`, starter: `s-shopping`, subcat: `Grocery & Market`, en: `Is it fresh? / Give me half kg / Give me a bag`, kn: `ಇದು fresh ಇದೆಯಾ? / ಅರ್ಧ kg ಕೊಡಿ / ಒಂದು ಕವರ್ ಕೊಡಿ`, hi: `इदू fresh इदेया? / अर्धा kg कोडी / ओंदू कवर कोडी`, ro: `idu fresh ideya? / ardha kg koDi / ondu cover koDi`, note: `In Bangalore, plastic/paper carry bags are called "cover".` },
+      { id: `st-deliv-gate`, topic: `dialogues`, starter: `s-shopping`, subcat: `Deliveries`, en: `Leave it at the gate / Give it to security`, kn: `Gate ಹತ್ರ ಇಡಿ / Security-ಗೆ ಕೊಡಿ`, hi: `Gate हत्रा इडी / Security-गे कोडी`, ro: `gate hatra iDi / security-ge koDi`, note: `iDi = keep/place it (respectful).` },
+      { id: `st-deliv-flat`, topic: `dialogues`, starter: `s-shopping`, subcat: `Deliveries`, en: `Come to 3rd floor, Flat 302 / Ring the bell`, kn: `3rd floor, Flat 302-ಗೆ ಬನ್ನಿ / Bell ಹೊಡೆಯಿರಿ`, hi: `3rd floor, Flat 302-गे बन्नी / Bell होडेयिरी`, ro: `3rd floor, Flat 302-ge banni / bell hoDeyiri`, note: `"OTP ಹೇಳ್ತೀನಿ, ಬರ್ಕೊಳ್ಳಿ" = I'll tell the OTP, note it down.` },
+
+      // 5. Office, Calls & Colleagues
+      { id: `st-off-call`, topic: `dialogues`, starter: `s-office`, subcat: `Phone / Call`, en: `Is my voice audible? / Call me after 10 minutes`, kn: `ನನ್ನ voice ಕೇಳಿಸ್ತಾ ಇದೆಯಾ? / 10 ನಿಮಿಷ ಆದ್ಮೇಲೆ call ಮಾಡಿ`, hi: `नन्ना voice केळिस्ता इदेया? / 10 निमिषा आद्मेले call माडी`, ro: `nanna voice kEListaa ideya? / hattu nimisha aadmEle call maaDi`, note: `kELisutte = audible; aadmEle = after.` },
+      { id: `st-off-busy`, topic: `dialogues`, starter: `s-office`, subcat: `Workplace`, en: `I have a little work now / Let's talk later`, kn: `ನಂಗೆ ಈಗ ಸ್ವಲ್ಪ ಕೆಲಸ ಇದೆ / ಆಮೇಲೆ ಮಾತಾಡೋಣ`, hi: `नंगे ईगा स्वल्पा केलसा इदे / आमेले माताडोणा`, ro: `nange eega swalpa kelasa ide / aamEle maataaDONa`, note: `-ONa ("maataaDONa") = "let's..." (चलें / बात करें).` },
+      { id: `st-off-wfh`, topic: `dialogues`, starter: `s-office`, subcat: `Workplace`, en: `I am working from home today / I am on leave tomorrow`, kn: `ಇವತ್ತು ನಾನು work from home ಮಾಡ್ತಾ ಇದ್ದೀನಿ / ನಾಳೆ ನಾನು leave-ನಲ್ಲಿ ಇದ್ದೀನಿ`, hi: `इवत्तू नानू WFH माड्ता इद्दीनी / नाळे नानू leave-नल्ली इद्दीनी`, ro: `iwattu naanu work from home maaDta iddini / naaLe naanu leave-nalli iddini`, note: `English nouns stay separate before "-nalli".` },
+      { id: `st-off-doubt`, topic: `dialogues`, starter: `s-office`, subcat: `Workplace`, en: `I have a small doubt / Can you send that file?`, kn: `ನಂಗೆ ಒಂದು ಸಣ್ಣ doubt ಇದೆ / ಆ file ಕಳಿಸೋಕೆ ಆಗುತ್ತಾ?`, hi: `नंगे ओंदू सण्णा doubt इदे / आ file कळिसोके आगुत्ता?`, ro: `nange ondu saNNa doubt ide / aa file kaLisOke aaguttaa?`, note: `"kaLisOke aaguttaa?" = can you send?` },
+      { id: `st-off-coffee`, topic: `dialogues`, starter: `s-office`, subcat: `Break & Small Talk`, en: `Shall we go for tea/coffee? / When are you going home?`, kn: `Tea / Coffee-ಗೆ ಹೋಗೋಣ್ವಾ? / ಮನೆಗೆ ಯಾವಾಗ ಹೋಗ್ತೀರಾ?`, hi: `Tea / Coffee-गे होगोण्वा? / मनेगे यावागा होगतीरा?`, ro: `tea/coffee-ge hOgONvaa? / manege yaawaaga hOgteera?`, note: `-ONvaa = "shall we...?"` },
+
+      // 6. House Help, Cook & Apartment
+      { id: `st-home-sweep`, topic: `dialogues`, starter: `s-home`, subcat: `House Help`, en: `Sweep the floor / Mop the floor / Wash the vessels`, kn: `ನೆಲ ಗುಡಿಸಿ / ನೆಲ ಒರೆಸಿ / ಪಾತ್ರೆ ತೊಳೆಯಿರಿ`, hi: `नेला गुडिसी / नेला ओरेसी / पात्रे तोळेयिरी`, ro: `nela guDisi / nela oresi / paatre toLeyiri`, note: `Use polite "-i / -iri" endings with house help.` },
+      { id: `st-home-time`, topic: `dialogues`, starter: `s-home`, subcat: `House Help`, en: `Come at 8 AM tomorrow / Did you take leave yesterday?`, kn: `ನಾಳೆ ಬೆಳಗ್ಗೆ 8 ಗಂಟೆಗೆ ಬನ್ನಿ / ನೆನ್ನೆ ರಜೆ ತಗೊಂಡ್ರಾ?`, hi: `नाळे बेळग्गे 8 घंटेगे बन्नी / नेन्ने रजे तगोंड्रा?`, ro: `naaLe beLagge enTu ganTege banni / nenne raje tagonDra?`, note: `raje = leave/holiday.` },
+      { id: `st-home-cook`, topic: `dialogues`, starter: `s-home`, subcat: `Kitchen & Cooking`, en: `Make chapati and dal today / Add less salt`, kn: `ಇವತ್ತು ಚಪಾತಿ ಮತ್ತು ಬೇಳೆ ಸಾರು ಮಾಡಿ / ಉಪ್ಪು ಕಮ್ಮಿ ಹಾಕಿ`, hi: `इवत्तू चपाती मत्तू बेळे सारू माडी / उप्पू कम्मी हाकी`, ro: `iwattu chapati mattu bELe saaru maaDi / uppu kammi haaki`, note: `saaru = rasam/dal curry; palya = dry sabzi.` },
+      { id: `st-home-water-power`, topic: `dialogues`, starter: `s-home`, subcat: `Apartment Maintenance`, en: `There is no water / Power is gone / Lift is not working`, kn: `ನೀರು ಬರ್ತಾ ಇಲ್ಲ / Current ಹೋಯ್ತು / Lift ಕೆಲಸ ಮಾಡ್ತಾ ಇಲ್ಲ`, hi: `नीरू बर्ता इल्ला / Current होयतू / Lift केलसा माड्ता इल्ला`, ro: `neeru bartaa illa / current hOytu / lift kelasa maaDta illa`, note: `Also useful: "tap-ನಲ್ಲಿ ನೀರು ಲೀಕ್ ಆಗ್ತಾ ಇದೆ" (water is leaking from the tap).` },
+      { id: `st-home-garbage`, topic: `dialogues`, starter: `s-home`, subcat: `Apartment Maintenance`, en: `Put wet waste and dry waste separately`, kn: `ಹಸಿ ಕಸ, ಒಣ ಕಸ ಬೇರೆ ಬೇರೆ ಹಾಕಿ`, hi: `हसी कसा, ओणा कसा बेरे बेरे हाकी`, ro: `hasi kasa, oNa kasa bEre bEre haaki`, note: `hasi kasa = wet waste; oNa kasa = dry waste; bEre bEre = separate.` },
+
+      // 7. Government Office, Bank & Civic
+      { id: `st-govt-counter`, topic: `services`, starter: `s-govt`, subcat: `Government Office`, en: `Which counter should I go to? / Where is the officer?`, kn: `ಯಾವ counter-ಗೆ ಹೋಗಬೇಕು? / Officer ಎಲ್ಲಿದ್ದಾರೆ?`, hi: `यावा counter-गे होगबेकू? / Officer एल्लिद्दारे?`, ro: `yaawa counter-ge hOgabeku? / Officer yelliddaare?`, note: `Use "-iddaare?" for respectful "where is he/she?".` },
+      { id: `st-govt-docs`, topic: `services`, starter: `s-govt`, subcat: `Government Office`, en: `What documents are needed? / Is Xerox copy needed?`, kn: `ಏನೇನು documents ಬೇಕು? / Xerox copy ಬೇಕಾ?`, hi: `एनेनू documents बेकू? / Xerox copy बेका?`, ro: `yEnEnu documents beku? / Xerox copy bekaa?`, note: `yEnEnu = what all (क्या-क्या).` },
+      { id: `st-govt-sign`, topic: `services`, starter: `s-govt`, subcat: `Forms & Signatures`, en: `Where should I sign? / Please put the seal/stamp`, kn: `ಎಲ್ಲಿ sign ಮಾಡಲಿ? / ದಯವಿಟ್ಟು seal ಹಾಕಿ`, hi: `एल्ली sign माडली? / दयविट्टू seal हाकी`, ro: `yelli sign maaDali? / dayaviTTu seal haaki`, note: `dayaviTTu = please (formal, useful at government counters).` },
+      { id: `st-govt-days`, topic: `services`, starter: `s-govt`, subcat: `Status & Follow-up`, en: `How many days will it take? / When should I come back?`, kn: `ಎಷ್ಟು ದಿನ ಆಗುತ್ತೆ? / ನಾನು ಯಾವಾಗ ವಾಪಸ್ ಬರಲಿ?`, hi: `एष्टू दिना आगुत्ते? / नानू यावागा वापस बरली?`, ro: `yeshTu dina aagutte? / naanu yaawaaga vaapas barali?`, note: `vaapas = back/return.` },
+      { id: `st-govt-token`, topic: `services`, starter: `s-govt`, subcat: `Counters & Queue`, en: `Where do I get the token? / Is it lunch break now?`, kn: `Token ಎಲ್ಲಿ ತಗೋಬೇಕು? / ಈಗ lunch break-ಆ?`, hi: `Token एल्ली तगोबेकू? / ईगा lunch break-आ?`, ro: `token yelli tagObeku? / eega lunch break-aa?`, note: `"-aa?" at the end turns any phrase into a polite question.` }
     ];
 
     // === 30 QUIZ QUESTIONS (FIXED Q14 HINT + 8 NEW PDF QUESTIONS) ===
@@ -1875,9 +1973,10 @@
     // === STATE ===
     const STORAGE_KEY = `kannada_field_guide_v2`;
     let state = {
-      mode: `explorer`,
+      mode: `starter`,
       activeTopic: `all`,
       expandedTopics: {},
+      expandedStarter: {},
       subcatByTopic: {},
       search: ``,
       showKn: false,
@@ -1986,8 +2085,9 @@
     function getFilteredEntries(ignoreTopic = false) {
       const q = state.search.trim().toLowerCase();
       return ENTRIES.filter(e => {
-        if (!ignoreTopic && !q && state.mode !== `saved` && state.activeTopic !== `all` && e.topic !== state.activeTopic) return false;
+        if (!ignoreTopic && !q && state.mode === `explorer` && state.activeTopic !== `all` && e.topic !== state.activeTopic) return false;
         if (state.mode === `saved` && !state.savedIds.includes(e.id)) return false;
+        if (!ignoreTopic && state.mode === `starter` && !e.starter) return false;
         if (q) {
           const hay = [e.en, e.kn, e.hi, e.ro, e.note || ``, e.blore || ``, e.formal || ``, e.subcat || ``].join(` `).toLowerCase();
           if (!hay.includes(q)) return false;
@@ -2025,7 +2125,7 @@
           if (state.mode === `flashcards`) {
             document.getElementById(`fc-topic-select`).value = state.activeTopic;
             buildFlashcardDeck();
-          } else if (state.mode === `quiz` || state.mode === `saved`) {
+          } else if (state.mode !== `explorer`) {
             switchMode(`explorer`);
           }
           closeDrawer();
@@ -2034,7 +2134,9 @@
       });
 
       const activeObj = TOPICS.find(t => t.id === state.activeTopic);
-      document.getElementById(`mobile-active-label`).textContent = activeObj ? activeObj.title : `All Topics`;
+      document.getElementById(`mobile-active-label`).textContent = state.mode === `starter`
+        ? `Start Here · Daily Survival`
+        : (activeObj ? activeObj.title : `All Topics`);
     }
 
     // === RENDER EXPLORER (CLEAN PHRASEBOOK LIST) ===
@@ -2045,16 +2147,31 @@
       const isSearching = Boolean(state.search.trim());
       const hasSubcatFilter = Object.values(state.subcatByTopic).some(v => v && v !== `all`);
       const hasFilter = Boolean(isSearching || hasSubcatFilter);
+      const isStarter = state.mode === `starter`;
 
       document.getElementById(`saved-count-badge`).textContent = state.savedIds.length;
+      const starterTotal = ENTRIES.filter(e => Boolean(e.starter)).length;
+      const starterBadge = document.getElementById(`starter-count-badge`);
+      if (starterBadge) starterBadge.textContent = starterTotal;
       initFlashcardSelect();
 
-      const visibleTopics = TOPICS.filter(t => isSearching || state.mode === `saved` || state.activeTopic === `all` || t.id === state.activeTopic);
+      const sourceTopics = isStarter ? STARTER_TOPICS : TOPICS;
+      const visibleTopics = sourceTopics.filter(t => isStarter || isSearching || state.mode === `saved` || state.activeTopic === `all` || t.id === state.activeTopic);
       let html = ``;
       let shownCount = 0;
 
+      if (isStarter && !isSearching) {
+        html += `<div class="starter-banner">
+          <div>
+            <div class="starter-banner-title">⭐ Start Here — Daily Bangalore Survival (${starterTotal} phrases)</div>
+            <p class="starter-banner-sub">High-frequency words &amp; sentences by real-life situation. Expand any scenario below or switch to <strong>Lessons</strong> for all 12 class modules.</p>
+          </div>
+          <button type="button" class="primary-btn" id="starter-to-fc-btn">Practice in Flashcards →</button>
+        </div>`;
+      }
+
       visibleTopics.forEach(t => {
-        const topicItems = filtered.filter(e => e.topic === t.id);
+        const topicItems = filtered.filter(e => (isStarter ? e.starter === t.id : e.topic === t.id));
         if (topicItems.length === 0) return;
 
         // Collect unique subcategories in order
@@ -2068,7 +2185,9 @@
           : topicItems;
         shownCount += items.length;
 
-        const isOpen = Boolean(isSearching || state.mode === `saved` || state.activeTopic !== `all` || state.expandedTopics[t.id]);
+        const isOpen = isStarter
+          ? Boolean(isSearching || state.expandedStarter[t.id])
+          : Boolean(isSearching || state.mode === `saved` || state.activeTopic !== `all` || state.expandedTopics[t.id]);
 
         html += `<details class="topic-block" data-topic-block="${t.id}" ${isOpen ? `open` : ``}>
           <summary class="topic-heading">
@@ -2086,7 +2205,7 @@
             <div class="callout-body">${t.callout}</div>
           </details>`;
 
-        if (t.id === `verbs` && !isSearching && state.mode !== `saved`) {
+        if (!isStarter && t.id === `verbs` && !isSearching && state.mode !== `saved`) {
           html += renderVerbTables();
         }
 
@@ -2172,7 +2291,9 @@
       container.querySelectorAll(`details.topic-block`).forEach(det => {
         det.addEventListener(`toggle`, () => {
           const id = det.dataset.topicBlock;
-          if (state.activeTopic === `all` && !isSearching && state.mode !== `saved`) {
+          if (isStarter && !isSearching) {
+            state.expandedStarter[id] = det.open;
+          } else if (state.activeTopic === `all` && !isSearching && state.mode !== `saved`) {
             state.expandedTopics[id] = det.open;
           }
           if (det.open) {
@@ -2181,6 +2302,14 @@
           }
         });
       });
+      const starterToFcBtn = document.getElementById(`starter-to-fc-btn`);
+      if (starterToFcBtn) {
+        starterToFcBtn.addEventListener(`click`, () => {
+          document.getElementById(`fc-topic-select`).value = `starter`;
+          buildFlashcardDeck();
+          switchMode(`flashcards`);
+        });
+      }
       const verbDetails = document.getElementById(`verb-tables-details`);
       if (verbDetails) {
         verbDetails.addEventListener(`toggle`, () => {
@@ -2260,7 +2389,9 @@
       const sel = document.getElementById(`fc-topic-select`);
       if (!sel) return;
       const prev = sel.value || `all`;
+      const starterCount = ENTRIES.filter(e => Boolean(e.starter)).length;
       sel.innerHTML = `<option value="all">All Topics (${ENTRIES.length})</option>` +
+        `<option value="starter">⭐ Start Here (${starterCount})</option>` +
         `<option value="saved">Saved Phrases (${state.savedIds.length})</option>` +
         TOPICS.map(t => `<option value="${t.id}">${t.title}</option>`).join(``);
       if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
@@ -2271,6 +2402,8 @@
       fcDeck = ENTRIES.filter(e => {
         if (t === `saved`) {
           if (!state.savedIds.includes(e.id)) return false;
+        } else if (t === `starter`) {
+          if (!e.starter) return false;
         } else if (t !== `all` && e.topic !== t) {
           return false;
         }
@@ -2448,7 +2581,7 @@
       document.querySelectorAll(`[data-mode]`).forEach(b => b.classList.toggle(`active`, b.dataset.mode === mode));
       document.querySelectorAll(`[data-mobile-mode]`).forEach(b => b.classList.toggle(`active`, b.dataset.mobileMode === mode));
 
-      const isExplorerLike = mode === `explorer` || mode === `saved`;
+      const isExplorerLike = mode === `explorer` || mode === `saved` || mode === `starter`;
       document.getElementById(`explorer-toolbar`).classList.toggle(`hidden`, !isExplorerLike);
       document.getElementById(`explorer-view`).classList.toggle(`hidden`, !isExplorerLike);
       document.getElementById(`flashcard-view`).classList.toggle(`hidden`, mode !== `flashcards`);
@@ -2473,7 +2606,7 @@
       const quizBestEl = document.getElementById(`quiz-best-pill`);
       if (quizBestEl) quizBestEl.textContent = `Best: ${bestText}`;
       renderSidebarTopics();
-      if (state.mode === `explorer` || state.mode === `saved`) renderExplorer();
+      if (state.mode === `explorer` || state.mode === `saved` || state.mode === `starter`) renderExplorer();
     }
 
     // === WIRE EVENTS ===
@@ -2600,7 +2733,7 @@
 
     // Keyboard shortcuts
     document.addEventListener(`keydown`, e => {
-      if (e.key === `/` && document.activeElement !== searchInput && (state.mode === `explorer` || state.mode === `saved`)) {
+      if (e.key === `/` && document.activeElement !== searchInput && (state.mode === `explorer` || state.mode === `saved` || state.mode === `starter`)) {
         e.preventDefault();
         searchInput.focus();
       } else if (state.mode === `flashcards` && document.activeElement.tagName !== `SELECT`) {
